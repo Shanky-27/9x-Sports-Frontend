@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import ProductModal from "./ProductModal";
+import { useCart } from "@/src/context/CartContext";
 const PRODUCTS = [
   {
     id: 1,
     name: "9X Speed FG Elite",
     brand: "9XSPORTS",
-    price: "&#8377;8,999",
-    orig: "&#8377;14,999",
+    price: "8,999",
+    orig: "14,999",
     off: "40% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9733;",
     reviews: 128,
@@ -20,8 +22,8 @@ const PRODUCTS = [
     id: 2,
     name: "9X Speed FG Pro",
     brand: "9XSPORTS",
-    price: "&#8377;9,499",
-    orig: "&#8377;15,999",
+    price: "9,499",
+    orig: "15,999",
     off: "41% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9733;",
     reviews: 94,
@@ -34,8 +36,8 @@ const PRODUCTS = [
     id: 3,
     name: "9X HyperFast HX V1",
     brand: "9XSPORTS",
-    price: "&#8377;11,999",
-    orig: "&#8377;18,999",
+    price: "11,999",
+    orig: "18,999",
     off: "37% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9733;",
     reviews: 210,
@@ -48,8 +50,8 @@ const PRODUCTS = [
     id: 4,
     name: "9X HX V1 Pink Edition",
     brand: "9XSPORTS",
-    price: "&#8377;10,499",
-    orig: "&#8377;16,999",
+    price: "10,499",
+    orig: "16,999",
     off: "38% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9733;",
     reviews: 347,
@@ -62,8 +64,8 @@ const PRODUCTS = [
     id: 5,
     name: "9X Speed FG Back View",
     brand: "9XSPORTS",
-    price: "&#8377;8,999",
-    orig: "&#8377;13,999",
+    price: "8,999",
+    orig: "13,999",
     off: "36% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9738;",
     reviews: 76,
@@ -76,8 +78,8 @@ const PRODUCTS = [
     id: 6,
     name: "9X Chrome Sole X",
     brand: "9XSPORTS",
-    price: "&#8377;3,299",
-    orig: "&#8377;4,999",
+    price: "3,299",
+    orig: "4,999",
     off: "34% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9733;",
     reviews: 55,
@@ -90,8 +92,8 @@ const PRODUCTS = [
     id: 7,
     name: "9X HX V1 Speed Shot",
     brand: "9XSPORTS",
-    price: "&#8377;11,499",
-    orig: "&#8377;17,999",
+    price: "11,499",
+    orig: "17,999",
     off: "36% off",
     stars: "&#9733;&#9733;&#9733;&#9734;&#9734;",
     reviews: 88,
@@ -104,8 +106,8 @@ const PRODUCTS = [
     id: 8,
     name: "9X Speed FG Pair",
     brand: "9XSPORTS",
-    price: "&#8377;7,499",
-    orig: "&#8377;11,999",
+    price: "7,499",
+    orig: "11,999",
     off: "38% off",
     stars: "&#9733;&#9733;&#9733;&#9733;&#9733;",
     reviews: 62,
@@ -124,9 +126,13 @@ const IMG: Record<string, string> = {
   prod5: "/hero.png",
   prod6: "/hero.png",
 };
+
+
 export default function ProductSection() {
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const [activeFilter, setActiveFilter] = useState("all");
 
+    const { addToCart } = useCart();
   const filteredProducts =
     activeFilter === "all"
       ? PRODUCTS
@@ -301,6 +307,7 @@ export default function ProductSection() {
             <div
               key={p.id}
               className="product-card"
+               onClick={() => setSelectedProduct(p)}
             >
               <div className="product-image">
                 <div className="product-badge">
@@ -316,15 +323,18 @@ export default function ProductSection() {
                 />
 
                 <div className="product-quick">
-                  <button
-                    className="product-quick-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      console.log("Add to cart", p.id);
-                    }}
-                  >
-                    Add to Cart
-                  </button>
+         {/* <button
+  className="product-quick-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+
+    addToCart(p);
+
+    console.log("Added", p);
+  }}
+>
+  Add to Cart
+</button> */}
                 </div>
               </div>
 
@@ -370,6 +380,10 @@ export default function ProductSection() {
             </div>
           ))}
         </div>
+        <ProductModal
+  product={selectedProduct}
+  onClose={() => setSelectedProduct(null)}
+/>
       </div>
     </section>
   );

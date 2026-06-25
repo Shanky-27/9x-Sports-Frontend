@@ -17,17 +17,19 @@ import FAQ from "@/src/components/FAQ";
 import FloatingWhatsapp from "@/src/components/FloatingWhatsapp";
 import MobileNav from "../components/MobileNav";
 import ProcessStrip from "../components/ProcessStrip";
+import ProductModal from "../components/ProductModal";
 export default function Home() {
   return (
     <>
       {/* <AnnouncementBar /> */}
-      <Navbar />
+      {/* <Navbar /> */}
       <MobileNav />
       <Hero />
       <MarqueeBand />
       <Categories />
       <FeaturedBanner />
       <ProductSection />
+      <ProductModal/>
       <DualBanners /> 
       <FlashSale /> 
       {/* <BrandStrip /> */}
