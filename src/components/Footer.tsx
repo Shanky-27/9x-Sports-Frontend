@@ -1,7 +1,9 @@
 "use client";
 import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
-
+import { useState } from "react";
+import FooterModal from "./FooterModal";
 export default function Footer() {
+  const [modalType, setModalType] = useState<string | null>(null);
   return (
     <footer className="footer">
 
@@ -77,8 +79,8 @@ export default function Footer() {
             {/* <li><a href="#">Authenticity Guarantee</a></li>
             <li><a href="#">Brand Partners</a></li>
             <li><a href="#">Careers</a></li> */}
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#" onClick={() => setModalType("privacy")}  >Privacy Policy</a></li>
+            <li><a href="#" onClick={() => setModalType("terms")} >Terms of Service</a></li>
           </ul>
         </div>
 
@@ -89,7 +91,10 @@ export default function Footer() {
         <p>© 2025 9XSPORTS. All rights reserved.</p>
         <p>Designed for champions who demand the best.</p>
       </div>
-
+<FooterModal
+  type={modalType}
+  onClose={() => setModalType(null)}
+/>
     </footer>
   );
 }
