@@ -20,8 +20,11 @@ export default function Footer() {
           />
 
           <p>
- NX is a performance-driven sports brand built for athletes who strive for excellence. Born in India and designed for the world, NX combines quality, innovation, and style to create sports gear that empowers individuals to train harder, perform better, and push beyond limits
-          </p>
+  NX is a performance-driven sports brand built for athletes who strive for excellence.</p>
+  
+  <p>
+  Born in India and designed for the world, NX combines quality, innovation, and style to create sports gear that helps you train harder, perform better, and push beyond your limits.
+</p>
 
           <div className="social-row">
             {/*<a href="#" className="social-link" title="Instagram">IG</a>
