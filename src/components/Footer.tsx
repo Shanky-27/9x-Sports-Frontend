@@ -77,7 +77,7 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a href="#">About Us</a></li>
+            <li><a href="#"  onClick={() => setModalType("about")}>About Us</a></li>
             {/* <li><a href="#">Authenticity Guarantee</a></li>
             <li><a href="#">Brand Partners</a></li>
             <li><a href="#">Careers</a></li> */}

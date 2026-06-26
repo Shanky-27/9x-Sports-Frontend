@@ -123,136 +123,93 @@ const contentMap: any = {
 },
 
   privacy: {
-  title: "Privacy Policy",
-  content: (
-    <>
-      <p>
-        NX Sports Gear Private Ltd. (“NX Sports”, “we”, “our”, or “us”) respects your privacy
-        and is committed to protecting your personal information.
-      </p>
+    title: "Privacy Policy",
+    content: (
+      <>
+        <p>
+          NX Sports Private Limited (“NX Sports”, “we”, “our”, or “us”) respects your privacy
+          and is committed to protecting your personal information.
+        </p>
 
-      <p>
-        This Privacy Policy explains how we collect, use, store, process, and disclose your data
-        when you use our website, app, or services.
-      </p>
+        <h5>1. Information We Collect</h5>
+        <ul>
+          <li>Full name, email, phone number</li>
+          <li>Shipping & billing address</li>
+          <li>Order and purchase history</li>
+          <li>Device, browser, and usage data</li>
+        </ul>
 
-      <h5>1. Information We Collect</h5>
+        <h5>2. Payment Information</h5>
+        <p>
+          Payments are processed via secure third-party gateways.
+          We do not store card details, CVV, or UPI PIN.
+        </p>
 
-      <h6>Personal Information</h6>
-      <ul>
-        <li>Full Name</li>
-        <li>Email Address</li>
-        <li>Mobile Number</li>
-        <li>Shipping & Billing Address</li>
-        <li>Date of Birth (if provided)</li>
-        <li>Account Credentials</li>
-      </ul>
+        <h5>3. How We Use Data</h5>
+        <ul>
+          <li>Process and deliver orders</li>
+          <li>Customer support</li>
+          <li>Improve website experience</li>
+          <li>Fraud prevention</li>
+          <li>Marketing (if permitted)</li>
+        </ul>
 
-      <h6>Payment Information</h6>
-      <p>
-        Payments are processed through secure third-party gateways.
-        We do not store card details, CVV, UPI PIN, or banking credentials.
-      </p>
+        <h5>4. Cookies</h5>
+        <p>
+          We use cookies to improve user experience, analytics, and personalization.
+        </p>
 
-      <h6>Order Information</h6>
-      <ul>
-        <li>Purchase History</li>
-        <li>Order Details</li>
-        <li>Product Preferences</li>
-        <li>Delivery Information</li>
-        <li>Customer Support Requests</li>
-      </ul>
+        <h5>5. Data Sharing</h5>
+        <ul>
+          <li>Payment providers</li>
+          <li>Shipping partners</li>
+          <li>Analytics tools</li>
+        </ul>
 
-      <h6>Device & Technical Information</h6>
-      <ul>
-        <li>IP Address</li>
-        <li>Browser Type</li>
-        <li>Device Information</li>
-        <li>Operating System</li>
-        <li>Location Data (if allowed)</li>
-        <li>Website Usage Data</li>
-      </ul>
+        <p>We never sell your personal data.</p>
 
-      <h5>2. How We Use Your Information</h5>
-      <ul>
-        <li>Process and fulfill orders</li>
-        <li>Deliver products</li>
-        <li>Customer support</li>
-        <li>Fraud prevention</li>
-        <li>Improve user experience</li>
-        <li>Send order updates and promotions</li>
-      </ul>
+        <h5>6. Data Security</h5>
+        <p>
+          We use encryption and secure systems to protect your data,
+          but no system is 100% secure.
+        </p>
 
-      <h5>3. Cookies</h5>
-      <p>
-        We use cookies to improve performance, analytics, and personalization.
-        You can disable cookies in browser settings, but some features may not work properly.
-      </p>
+        <h5>7. Your Rights</h5>
+        <ul>
+          <li>Access your data</li>
+          <li>Request correction or deletion</li>
+          <li>Opt out of marketing</li>
+        </ul>
 
-      <h5>4. Sharing of Information</h5>
-      <p>We do not sell your personal data.</p>
+        <h5>8. Contact</h5>
+        <p>📧 nxsportsgearofficial@gmail.com</p>
+      </>
+    ),
+  },
+    about: {
+    title: "About Us",
+    content: (
+      <>
+        <p>
+          NX is an Indian football brand built on a commitment to excellence.
+          Our mission is to provide footballers with premium gear that combines
+          performance, durability, and comfort, helping them perform with confidence
+          at every level of the game.
+        </p>
 
-      <ul>
-        <li>Payment gateways</li>
-        <li>Shipping partners</li>
-        <li>Hosting providers</li>
-        <li>Analytics tools</li>
-      </ul>
+        <p>
+          We believe that great players deserve equipment they can trust.
+          That’s why every NX product is designed with a focus on quality, innovation,
+          and reliability to meet the demands of modern football.
+        </p>
 
-      <p>
-        We may also share data if required by law or in case of business transfer.
-      </p>
-
-      <h5>5. Data Security</h5>
-      <p>
-        We use reasonable security measures, but no system is 100% secure.
-      </p>
-
-      <h5>6. Data Retention</h5>
-      <p>
-        Data is stored only as long as required for orders, legal compliance, and business needs.
-      </p>
-
-      <h5>7. Your Rights</h5>
-      <ul>
-        <li>Access your data</li>
-        <li>Correct information</li>
-        <li>Request deletion</li>
-        <li>Opt-out of marketing</li>
-      </ul>
-
-      <h5>8. Third-Party Services</h5>
-      <p>
-        We are not responsible for third-party websites or services.
-      </p>
-
-      <h5>9. Children’s Privacy</h5>
-      <p>
-        Our services are not intended for users under 18 years of age.
-      </p>
-
-      <h5>10. International Transfers</h5>
-      <p>
-        Data may be processed outside India with proper safeguards.
-      </p>
-
-      <h5>11. Marketing</h5>
-      <p>
-        You may receive order updates, offers, and promotions.
-        You can unsubscribe anytime.
-      </p>
-
-      <h5>12. Changes</h5>
-      <p>
-        We may update this policy anytime. Continued use means acceptance.
-      </p>
-
-      <h5>13. Contact</h5>
-      <p>📧 nxsportsgearofficial@gmail.com</p>
-      <p>📍 Mumbai, Maharashtra, India</p>
-    </>
-  ),
-}
+        <p>
+          More than just a brand, NX represents ambition, dedication, and the relentless
+          pursuit of excellence on and off the pitch.
+        </p>
+      </>
+    ),
+  },
 };
   const data = contentMap[type];
 
