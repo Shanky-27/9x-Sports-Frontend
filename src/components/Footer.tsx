@@ -20,8 +20,7 @@ export default function Footer() {
           />
 
           <p>
-            India’s premier destination for authentic elite football equipment.
-            Empowering players since 2024.
+ NX is a performance-driven sports brand built for athletes who strive for excellence. Born in India and designed for the world, NX combines quality, innovation, and style to create sports gear that empowers individuals to train harder, perform better, and push beyond limits
           </p>
 
           <div className="social-row">
@@ -66,8 +65,8 @@ export default function Footer() {
             {/* <li><a href="#">Returns & Exchanges</a></li> */}
             <li><a href="#">Sizing Guide</a></li>
             <li><a href="#">FAQ</a></li>
-            <li><a href="#">Contact Us</a></li>
-            <li><a href="#">Shipping Info</a></li>
+            {/* <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Info</a></li> */}
           </ul>
         </div>
 

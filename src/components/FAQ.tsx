@@ -25,57 +25,89 @@ export default function FAQ() {
 
           <div className="faq-list reveal in">
 
-            {/* <div className="faq-item">
-              <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
-                How long does delivery take?
-                <span className="faq-toggle">+</span>
-              </button>
-              <div className="faq-answer">
-                Express 24-hour delivery is available across major Indian cities. For other locations, expect 2–3 business days. All orders placed before 3PM are dispatched the same day.
-              </div>
-            </div> */}
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      What needs to be added on announcement bar?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      Yet to be decided and will be done later.
+    </div>
+  </div>
 
-            <div className="faq-item">
-              <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
-                Are all products 100% authentic?
-                <span className="faq-toggle">+</span>
-              </button>
-              <div className="faq-answer">
-                Yes, absolutely. Every product is sourced directly from official distributors with verified partnerships.
-              </div>
-            </div>
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      What offer code should be applied?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      NXELITE
+    </div>
+  </div>
 
-            {/* <div className="faq-item">
-              <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
-                What is the return & exchange policy?
-                <span className="faq-toggle">+</span>
-              </button>
-              <div className="faq-answer">
-                7-day return policy for unused items. Free size exchanges within 48 hours.
-              </div>
-            </div> */}
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      How long does delivery take?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      Orders are typically delivered within 3–7 business days across India, depending on your location and courier service availability.  
+      <br />
+      Once your order has been dispatched, you will receive a tracking number to monitor your shipment in real time.
+      <br />
+      Thank you for choosing NX. We look forward to delivering your order as quickly as possible.
+    </div>
+  </div>
 
-            <div className="faq-item">
-              <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
-                How do I track my order?
-                <span className="faq-toggle">+</span>
-              </button>
-              <div className="faq-answer">
-                You get WhatsApp tracking link after dispatch. You can also check My Account.
-              </div>
-            </div>
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      Are all products 100% authentic?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      Yes, absolutely. Every NX product is 100% authentic, sourced and manufactured under strict quality standards.
+      We ensure genuine performance, durability, and reliability in every product.
+    </div>
+  </div>
 
-            {/* <div className="faq-item">
-              <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
-                Is Cash on Delivery available?
-                <span className="faq-toggle">+</span>
-              </button>
-              <div className="faq-answer">
-                Yes, COD available up to ₹5000 across India.
-              </div>
-            </div> */}
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      Do you offer returns, refunds, or replacements?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      Returns and refunds are not available. However, we do offer replacements if:
+      <br />
+      • Product is damaged during transit<br />
+      • Wrong item is delivered<br />
+      To qualify, clear photo or video proof must be shared within 1 hour of delivery.
+      Once verified, a replacement will be arranged.
+    </div>
+  </div>
 
-          </div>
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      How do I track my order?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      Once your order is shipped, tracking details will be available in the Track Order section or shared via email/WhatsApp.  
+      You can use it to check real-time delivery status.
+    </div>
+  </div>
+
+  <div className="faq-item">
+    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
+      Is Cash on Delivery available?
+      <span className="faq-toggle">+</span>
+    </button>
+    <div className="faq-answer">
+      No, Cash on Delivery (COD) is not available.  
+      All orders must be prepaid using secure payment methods on the NX website.
+    </div>
+  </div>
+
+</div>
 
           <div className="faq-contact-card reveal reveal-delay-2 in">
             <p className="eyebrow">Get in touch</p>
@@ -86,20 +118,20 @@ export default function FAQ() {
             </p>
 
             <div className="contact-options">
-
+{/* 
               <div className="contact-option">
                 <div className="contact-icon">💬</div>
                 <div>
                   <div className="contact-label">WhatsApp</div>
                   <div className="contact-sub">Fastest response</div>
                 </div>
-              </div>
+              </div> */}
 
               <div className="contact-option">
                 <div className="contact-icon">📧</div>
                 <div>
                   <div className="contact-label">Email</div>
-                  <div className="contact-sub">support@9xsports.in</div>
+                  <div className="contact-sub">nxsportsgearofficial@gmail.com</div>
                 </div>
               </div>
 
