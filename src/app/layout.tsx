@@ -5,6 +5,7 @@ import Navbar from "@/src/components/Navbar";
 import MobileNav from "@/src/components/MobileNav";
 import ScrollToHash from "@/src/components/ScrollToHash";
 import { CartProvider } from "@/src/context/CartContext";
+import Cursor from "../components/Cursor";
 export const metadata: Metadata = {
   title: "NX Sports Private Limited",
   description: "Built for Performance. Designed for Champions.",
@@ -25,6 +26,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-black text-white">
+        <Cursor />
        <CartProvider>
         <Navbar />
         <MobileNav/>
