@@ -25,7 +25,7 @@ export default function FAQ() {
 
           <div className="faq-list reveal in">
 
-  <div className="faq-item">
+  {/* <div className="faq-item">
     <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
       What needs to be added on announcement bar?
       <span className="faq-toggle">+</span>
@@ -33,7 +33,7 @@ export default function FAQ() {
     <div className="faq-answer">
       Yet to be decided and will be done later.
     </div>
-  </div>
+  </div> */}
 
   <div className="faq-item">
     <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
@@ -52,9 +52,7 @@ export default function FAQ() {
     </button>
     <div className="faq-answer">
       Orders are typically delivered within 3–7 business days across India, depending on your location and courier service availability.  
-      <br />
       Once your order has been dispatched, you will receive a tracking number to monitor your shipment in real time.
-      <br />
       Thank you for choosing NX. We look forward to delivering your order as quickly as possible.
     </div>
   </div>
@@ -112,10 +110,10 @@ export default function FAQ() {
           <div className="faq-contact-card reveal reveal-delay-2 in">
             <p className="eyebrow">Get in touch</p>
             <h3>Still need help?</h3>
-
+{/* 
             <p className="body-sm" style={{ marginTop: "8px" }}>
               Support team available 7 days a week, 9AM–9PM IST.
-            </p>
+            </p> */}
 
             <div className="contact-options">
 {/* 
