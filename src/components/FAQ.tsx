@@ -35,7 +35,7 @@ export default function FAQ() {
     </div>
   </div> */}
 
-  <div className="faq-item">
+  {/* <div className="faq-item">
     <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
       What offer code should be applied?
       <span className="faq-toggle">+</span>
@@ -43,7 +43,7 @@ export default function FAQ() {
     <div className="faq-answer">
       NXELITE
     </div>
-  </div>
+  </div> */}
 
   <div className="faq-item">
     <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>

@@ -123,69 +123,259 @@ const contentMap: any = {
 },
 
   privacy: {
-    title: "Privacy Policy",
-    content: (
-      <>
-        <p>
-          NX Sports Private Limited (“NX Sports”, “we”, “our”, or “us”) respects your privacy
-          and is committed to protecting your personal information.
-        </p>
+  title: "Privacy Policy",
+  content: (
+    <>
+      <p><strong>Effective Date:</strong> 22 June 2026</p>
 
-        <h5>1. Information We Collect</h5>
-        <ul>
-          <li>Full name, email, phone number</li>
-          <li>Shipping & billing address</li>
-          <li>Order and purchase history</li>
-          <li>Device, browser, and usage data</li>
-        </ul>
+      <p>
+        NX Sports Gear Private Ltd. (“NX Sports”, “we”, “our”, or “us”)
+        respects your privacy and is committed to protecting your personal
+        information.
+      </p>
 
-        <h5>2. Payment Information</h5>
-        <p>
-          Payments are processed via secure third-party gateways.
-          We do not store card details, CVV, or UPI PIN.
-        </p>
+      <p>
+        This Privacy Policy explains how we collect, use, store, process, and
+        disclose your information when you access our website, mobile
+        applications, products, and services.
+      </p>
 
-        <h5>3. How We Use Data</h5>
-        <ul>
-          <li>Process and deliver orders</li>
-          <li>Customer support</li>
-          <li>Improve website experience</li>
-          <li>Fraud prevention</li>
-          <li>Marketing (if permitted)</li>
-        </ul>
+      <p>
+        By using NX Sports services, you consent to the collection and use of
+        your information in accordance with this Privacy Policy.
+      </p>
 
-        <h5>4. Cookies</h5>
-        <p>
-          We use cookies to improve user experience, analytics, and personalization.
-        </p>
+      <h5>1. Information We Collect</h5>
 
-        <h5>5. Data Sharing</h5>
-        <ul>
-          <li>Payment providers</li>
-          <li>Shipping partners</li>
-          <li>Analytics tools</li>
-        </ul>
+      <p><strong>Personal Information</strong></p>
+      <ul>
+        <li>Full Name</li>
+        <li>Email Address</li>
+        <li>Mobile Number</li>
+        <li>Shipping Address</li>
+        <li>Billing Address</li>
+        <li>Date of Birth (if voluntarily provided)</li>
+        <li>Account Credentials</li>
+      </ul>
 
-        <p>We never sell your personal data.</p>
+      <p><strong>Payment Information</strong></p>
+      <p>
+        Payments are processed through secure third-party payment gateways.
+        NX Sports does not store complete debit card, credit card, UPI PIN,
+        CVV, or banking credentials on its servers.
+      </p>
 
-        <h5>6. Data Security</h5>
-        <p>
-          We use encryption and secure systems to protect your data,
-          but no system is 100% secure.
-        </p>
+      <p><strong>Order Information</strong></p>
+      <ul>
+        <li>Purchase History</li>
+        <li>Order Details</li>
+        <li>Product Preferences</li>
+        <li>Delivery Information</li>
+        <li>Customer Support Requests</li>
+      </ul>
 
-        <h5>7. Your Rights</h5>
-        <ul>
-          <li>Access your data</li>
-          <li>Request correction or deletion</li>
-          <li>Opt out of marketing</li>
-        </ul>
+      <p><strong>Device & Technical Information</strong></p>
+      <ul>
+        <li>IP Address</li>
+        <li>Browser Type</li>
+        <li>Device Information</li>
+        <li>Operating System</li>
+        <li>Location Data (where permitted)</li>
+        <li>Website Usage Data</li>
+      </ul>
 
-        <h5>8. Contact</h5>
-        <p>📧 nxsportsgearofficial@gmail.com</p>
-      </>
-    ),
-  },
+      <h5>2. How We Use Your Information</h5>
+      <ul>
+        <li>Process and fulfill orders.</li>
+        <li>Deliver products and services.</li>
+        <li>Verify transactions.</li>
+        <li>Provide customer support.</li>
+        <li>Improve our products and website experience.</li>
+        <li>Prevent fraud and unauthorized activities.</li>
+        <li>Send order updates and service communications.</li>
+        <li>
+          Send promotional offers and marketing communications (where permitted
+          by law).
+        </li>
+      </ul>
+
+      <h5>3. Cookies and Tracking Technologies</h5>
+      <p>NX Sports uses cookies and similar technologies to:</p>
+      <ul>
+        <li>Remember user preferences.</li>
+        <li>Improve website functionality.</li>
+        <li>Analyze website traffic.</li>
+        <li>Enhance user experience.</li>
+        <li>Personalize content and promotions.</li>
+      </ul>
+
+      <p>
+        You may disable cookies through your browser settings; however,
+        certain features of our website may not function properly.
+      </p>
+
+      <h5>4. Sharing of Information</h5>
+
+      <p>NX Sports does not sell your personal information.</p>
+
+      <p><strong>We may share information with:</strong></p>
+
+      <p><strong>Service Providers</strong></p>
+      <ul>
+        <li>Payment Gateway Providers</li>
+        <li>Logistics and Shipping Partners</li>
+        <li>Cloud Hosting Providers</li>
+        <li>Customer Support Providers</li>
+        <li>Marketing and Analytics Providers</li>
+      </ul>
+
+      <p><strong>Legal Compliance</strong></p>
+      <ul>
+        <li>Comply with applicable laws.</li>
+        <li>Respond to court orders or government requests.</li>
+        <li>
+          Protect the rights, safety, and security of NX Sports, customers,
+          or the public.
+        </li>
+        <li>Prevent fraud or cybercrime.</li>
+      </ul>
+
+      <p><strong>Business Transfers</strong></p>
+      <p>
+        If NX Sports undergoes a merger, acquisition, restructuring, or sale
+        of assets, customer information may be transferred as part of the
+        transaction.
+      </p>
+
+      <h5>5. Data Security</h5>
+      <p>
+        NX Sports implements commercially reasonable security measures to
+        protect personal information from:
+      </p>
+      <ul>
+        <li>Unauthorized access.</li>
+        <li>Misuse.</li>
+        <li>Loss.</li>
+        <li>Alteration.</li>
+        <li>Disclosure.</li>
+      </ul>
+
+      <p>
+        While we strive to protect your information, no online transmission or
+        storage system can be guaranteed to be 100% secure.
+      </p>
+
+      <h5>6. Data Retention</h5>
+      <p>We retain personal information only for as long as necessary to:</p>
+      <ul>
+        <li>Fulfill orders.</li>
+        <li>Comply with legal obligations.</li>
+        <li>Resolve disputes.</li>
+        <li>Enforce agreements.</li>
+        <li>Maintain business records.</li>
+      </ul>
+
+      <p>
+        After retention periods expire, information may be securely deleted or
+        anonymized.
+      </p>
+
+      <h5>7. Your Rights</h5>
+      <p>Subject to applicable laws, you may have the right to:</p>
+      <ul>
+        <li>Access your personal information.</li>
+        <li>Correct inaccurate information.</li>
+        <li>Request deletion of information.</li>
+        <li>Withdraw marketing consent.</li>
+        <li>Request information regarding how your data is processed.</li>
+      </ul>
+
+      <p>
+        To exercise these rights, contact us using the details provided below.
+      </p>
+
+      <h5>8. Third-Party Services</h5>
+      <p>
+        Our website may contain links to third-party websites, applications,
+        or services.
+      </p>
+
+      <p>NX Sports is not responsible for:</p>
+      <ul>
+        <li>Third-party privacy practices.</li>
+        <li>Third-party content.</li>
+        <li>Third-party security measures.</li>
+      </ul>
+
+      <p>
+        Users should review the privacy policies of such third parties before
+        providing personal information.
+      </p>
+
+      <h5>9. Children’s Privacy</h5>
+      <p>
+        NX Sports services are not intended for individuals under 18 years of
+        age.
+      </p>
+
+      <p>
+        We do not knowingly collect personal information from minors without
+        parental or guardian consent.
+      </p>
+
+      <p>
+        If we become aware that such information has been collected
+        inadvertently, we will take reasonable steps to delete it.
+      </p>
+
+      <h5>10. International Data Transfers</h5>
+      <p>
+        Where necessary, personal information may be processed or stored by
+        trusted service providers located outside India.
+      </p>
+
+      <p>
+        NX Sports will take reasonable measures to ensure that such transfers
+        comply with applicable laws and maintain appropriate safeguards.
+      </p>
+
+      <h5>11. Marketing Communications</h5>
+      <p>Users may receive:</p>
+      <ul>
+        <li>Order updates.</li>
+        <li>Service notifications.</li>
+        <li>Promotional offers.</li>
+        <li>Product announcements.</li>
+      </ul>
+
+      <p>
+        You may unsubscribe from marketing communications at any time using
+        the unsubscribe link provided in emails or by contacting us directly.
+      </p>
+
+      <h5>12. Changes to This Privacy Policy</h5>
+      <p>
+        NX Sports may update this Privacy Policy from time to time.
+      </p>
+
+      <p>
+        Updated versions will be posted on this page with a revised Effective
+        Date.
+      </p>
+
+      <p>
+        Continued use of our services after changes become effective
+        constitutes acceptance of the revised policy.
+      </p>
+
+      <h5>13. Contact Us</h5>
+      <p><strong>NX Sports Gear Private Ltd.</strong></p>
+      <p>📧 Email: nxsportsgearofficial@gmail.com</p>
+      <p>🌐 Website: Official Website Coming Soon</p>
+      <p>📍 Mumbai, Maharashtra, India</p>
+    </>
+  ),
+},
     about: {
     title: "About Us",
     content: (
