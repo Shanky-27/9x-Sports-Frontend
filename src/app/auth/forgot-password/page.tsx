@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import { Mail, ArrowLeft } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -31,41 +33,87 @@ export default function ForgotPasswordPage() {
         return;
       }
 
-      setMessage("Reset link sent! Check your email 📩");
+      setMessage("✅ Reset link sent! Check your email.");
 
     } catch (err) {
-      setMessage("Server error");
+      setMessage("❌ Server error.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="auth-wrap">
-      <h1 className="display-md">Forgot Password</h1>
+    <main className="login-screen">
+      <div className="login-card">
 
-      <form onSubmit={handleSubmit} className="auth-card">
-
-        <input
-          className="input"
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
+        <Image
+          src="/logo.png"
+          alt="Logo"
+          width={120}
+          height={120}
+          className="login-logo"
         />
 
-        <button className="btn" disabled={loading}>
-          {loading ? "Sending..." : "Send Reset Link"}
-        </button>
+        <p className="eyebrow">ACCOUNT RECOVERY</p>
 
-        {message && (
-          <p style={{ marginTop: "10px", fontSize: "0.9rem" }}>
-            {message}
-          </p>
-        )}
+        <h1 className="display-md">FORGOT PASSWORD</h1>
 
-      </form>
-    </div>
+        <p className="body-sm">
+          Enter your registered email address and we'll send you a password reset link.
+        </p>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className="login-input">
+            <Mail size={18} />
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          {message && (
+            <p
+              className="login-error"
+              style={{
+                color: message.startsWith("✅")
+                  ? "var(--c-success)"
+                  : "var(--c-danger)"
+              }}
+            >
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="login-btn"
+            disabled={loading}
+          >
+            {loading ? "Sending..." : "Send Reset Link →"}
+          </button>
+
+          <a
+            href="/auth/login"
+            className="forgot-link"
+            style={{
+              marginTop: "20px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "8px"
+            }}
+          >
+            <ArrowLeft size={16} />
+            Back to Login
+          </a>
+
+        </form>
+
+      </div>
+    </main>
   );
 }

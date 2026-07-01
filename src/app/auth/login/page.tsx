@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { supabase } from "@/src/lib/supabase";
+import { Mail, Lock, Eye } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,10 +14,10 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // 🔥 already logged in → redirect
   useEffect(() => {
     const checkUser = async () => {
       const { data } = await supabase.auth.getUser();
+
       if (data?.user) {
         router.replace("/");
       }
@@ -26,10 +28,11 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+
     setLoading(true);
     setError("");
 
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -40,52 +43,75 @@ export default function LoginPage() {
       return;
     }
 
-    console.log("LOGIN SUCCESS:", data);
-
-    setLoading(false);
     router.push("/");
   };
 
   return (
-    <div className="auth-wrap">
-      <h1 className="display-md">Login</h1>
+    <main className="login-page">
+      <div className="auth-wrap login-screen">
 
-      <form onSubmit={handleLogin} className="auth-card">
+  <div className="login-card">
 
+    <Image
+      src="/logo.png"
+      alt="Logo"
+      width={130}
+      height={130}
+      className="login-logo"
+    />
+
+    <p className="eyebrow">WELCOME BACK</p>
+
+    <h1 className="display-md">LOGIN</h1>
+
+    <p className="body-sm">
+      Access your account to continue
+    </p>
+
+    <form onSubmit={handleLogin}>
+
+      <div className="login-input">
+        <Mail size={18}/>
         <input
-          className="input"
           type="email"
           placeholder="Enter email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
+          onChange={(e)=>setEmail(e.target.value)}
         />
+      </div>
 
+      <div className="login-input">
+        <Lock size={18}/>
         <input
-          className="input"
           type="password"
           placeholder="Enter password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
+          onChange={(e)=>setPassword(e.target.value)}
         />
+      </div>
 
-        {error && (
-          <p style={{ color: "var(--c-danger)", fontSize: "0.85rem" }}>
-            {error}
-          </p>
-        )}
+      {error && <p className="login-error">{error}</p>}
 
-        <button className="btn" type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
-        <div style={{ marginTop: "10px" }}>
-  <a href="/auth/forgot-password">
-    Forgot your password?
-  </a>
+      <button className="login-btn">
+        {loading ? "Logging in..." : "Login →"}
+      </button>
+
+      <div className="login-divider">
+        <span>OR</span>
+      </div>
+
+      <a
+        href="/auth/forgot-password"
+        className="forgot-link"
+      >
+        Forgot your password?
+      </a>
+
+    </form>
+
+  </div>
+
 </div>
-
-      </form>
-    </div>
+    </main>
   );
 }

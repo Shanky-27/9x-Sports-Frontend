@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { Lock, ArrowLeft } from "lucide-react";
 import { supabase } from "@/src/lib/supabase";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
+
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [ready, setReady] = useState(false);
 
-  // 🔥 IMPORTANT: session capture from email link
   useEffect(() => {
     const checkSession = async () => {
       const { data } = await supabase.auth.getSession();
@@ -27,6 +29,7 @@ export default function ResetPasswordPage() {
 
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
+
     setLoading(true);
 
     const { error } = await supabase.auth.updateUser({
@@ -46,31 +49,110 @@ export default function ResetPasswordPage() {
 
   if (!ready) {
     return (
-      <div className="auth-wrap">
-        <h2>Verifying reset link...</h2>
-      </div>
+      <main className="login-screen">
+        <div className="login-card">
+
+          <Image
+            src="/logo.png"
+            alt="Logo"
+            width={120}
+            height={120}
+            className="login-logo"
+          />
+
+          <p className="eyebrow">VERIFYING</p>
+
+          <h1 className="display-md">RESET LINK</h1>
+
+          <p className="body-sm">
+            Please wait while we verify your reset link...
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "30px",
+            }}
+          >
+            <div className="loading-spinner">
+              ⟳
+            </div>
+          </div>
+
+        </div>
+      </main>
     );
   }
 
   return (
-    <div className="auth-wrap">
-      <h1 className="display-md">Reset Password</h1>
+    <main className="login-screen">
 
-      <form onSubmit={handleReset} className="auth-card">
+      <div className="login-card">
 
-        <input
-          className="input"
-          type="password"
-          placeholder="Enter new password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+        <Image
+          src="/logo.png"
+          alt="Logo"
+          width={120}
+          height={120}
+          className="login-logo"
         />
 
-        <button className="btn" disabled={loading}>
-          {loading ? "Updating..." : "Reset Password"}
-        </button>
+        <p className="eyebrow">
+          SECURITY
+        </p>
 
-      </form>
-    </div>
+        <h1 className="display-md">
+          RESET PASSWORD
+        </h1>
+
+        <p className="body-sm">
+          Choose a strong new password for your account.
+        </p>
+
+        <form onSubmit={handleReset}>
+
+          <div className="login-input">
+            <Lock size={18} />
+
+            <input
+              type="password"
+              placeholder="Enter new password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="login-btn"
+            disabled={loading}
+          >
+            {loading
+              ? "Updating..."
+              : "Update Password →"}
+          </button>
+
+          <a
+            href="/auth/login"
+            className="forgot-link"
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "8px",
+              marginTop: "20px",
+            }}
+          >
+            <ArrowLeft size={16} />
+            Back to Login
+          </a>
+
+        </form>
+
+      </div>
+
+    </main>
   );
 }
