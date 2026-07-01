@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { User, Mail, Phone, Save, LogOut } from "lucide-react";
 import { supabase } from "@/src/lib/supabase";
 
 export default function ProfilePage() {
@@ -13,7 +15,7 @@ export default function ProfilePage() {
     const loadUser = async () => {
       const { data } = await supabase.auth.getUser();
 
-      const user = data?.user;
+      const user = data.user;
 
       if (!user) return;
 
@@ -25,11 +27,7 @@ export default function ProfilePage() {
     loadUser();
   }, []);
 
-  // PHONE VALIDATION
-  const validateIndianPhone = (phone: string) => {
-    const regex = /^[6-9]\d{9}$/;
-    return regex.test(phone);
-  };
+  const validateIndianPhone = (phone: string) => /^[6-9]\d{9}$/.test(phone);
 
   const handleSave = async () => {
     setLoading(true);
@@ -44,18 +42,18 @@ export default function ProfilePage() {
       data: {
         name,
         phone,
-        country: "IN", // fixed India (you can extend later)
+        country: "IN",
       },
     });
 
+    setLoading(false);
+
     if (error) {
       alert(error.message);
-      setLoading(false);
       return;
     }
 
-    alert("Profile updated successfully");
-    setLoading(false);
+    alert("Profile updated successfully!");
   };
 
   const handleLogout = async () => {
@@ -65,60 +63,84 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="auth-wrap">
-      <h1 className="display-md">Profile</h1>
+    <main className="login-screen">
 
-      <div className="auth-card">
+      <div className="login-card">
 
-        {/* Avatar */}
-        <div className="profile-big">
-          {email?.charAt(0).toUpperCase() || "U"}
-        </div>
-
-        <input
-          className="input"
-          placeholder="Full Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+        <Image
+          src="/logo.png"
+          alt="Logo"
+          width={90}
+          height={90}
+          className="login-logo"
         />
 
-        {/* PHONE INPUT WITH INDIA CODE UI */}
-        <div style={{ display: "flex", gap: "10px" }}>
-          <span
-            style={{
-              padding: "12px",
-              background: "var(--c-surface2)",
-              border: "1px solid var(--c-border)",
-              borderRadius: "var(--r-md)",
-            }}
-          >
-            🇮🇳 +91
-          </span>
+        <div className="avatar avatar-lg">
+          {email.charAt(0).toUpperCase() || "U"}
+        </div>
 
+        <p className="eyebrow">ACCOUNT SETTINGS</p>
+
+        <h1 className="display-md">PROFILE</h1>
+
+        <p className="body-sm">
+          Manage your personal information.
+        </p>
+
+        <div className="login-input">
+          <User size={18}/>
           <input
-            className="input"
-            placeholder="10-digit mobile number"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            maxLength={10}
+            placeholder="Full Name"
+            value={name}
+            onChange={(e)=>setName(e.target.value)}
           />
         </div>
 
-        <input className="input" value={email} disabled />
+        <div className="phone-group">
 
-        <button className="btn" onClick={handleSave} disabled={loading}>
-          {loading ? "Saving..." : "Save Profile"}
+          <div className="country-code">
+            🇮🇳 +91
+          </div>
+
+          <div className="login-input phone-input">
+            <Phone size={18}/>
+            <input
+              placeholder="10-digit mobile number"
+              value={phone}
+              maxLength={10}
+              onChange={(e)=>setPhone(e.target.value)}
+            />
+          </div>
+
+        </div>
+
+        <div className="login-input">
+          <Mail size={18}/>
+          <input
+            value={email}
+            disabled
+          />
+        </div>
+
+        <button
+          className="login-btn"
+          onClick={handleSave}
+          disabled={loading}
+        >
+          <Save size={18}/>
+          {loading ? " Saving..." : " Save Changes"}
         </button>
 
         <button
-          className="btn"
-          style={{ background: "var(--c-danger)" }}
+          className="logout-btn"
           onClick={handleLogout}
         >
+          <LogOut size={18}/>
           Logout
         </button>
 
       </div>
-    </div>
+
+    </main>
   );
-}
+} 

@@ -76,7 +76,7 @@ export default function Navbar() {
             </button>
           ) : (
             <div
-              className="profile-avatar"
+              className="avatar avatar-sm"
               onClick={() => router.push("/profile")}
             >
               {user?.email?.charAt(0).toUpperCase() || "U"}

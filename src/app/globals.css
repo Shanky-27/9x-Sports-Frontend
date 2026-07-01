@@ -696,32 +696,14 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
   box-shadow: var(--glow-blue);
 }
 
-.profile-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--c-blue);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: var(--glow-blue);
-}
-.profile-big {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: var(--c-violet);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  font-weight: bold;
-  box-shadow: var(--glow-violet);
-  margin-bottom: 10px;
-}
+.avatar{margin:0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;cursor:pointer;transition:var(--transition);position:relative}.avatar-sm{width:38px;height:38px;font-size:.9rem;background:var(--c-blue);box-shadow:var(--glow-blue)}.avatar-lg{width:80px;height:80px;font-size:2rem;background:var(--c-violet);box-shadow:var(--glow-violet)}.avatar:hover{transform:scale(1.05)}
+.phone-group{display:flex;gap:12px;margin-bottom:18px;}
+.country-code{padding:0 18px;display:flex;align-items:center;justify-content:center;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:12px;color:var(--c-text);font-weight:600;}
+.phone-input{flex:1;margin-bottom:0;}
+.logout-btn{width:100%;margin-top:15px;padding:15px;border-radius:12px;background:linear-gradient(135deg,#ff4d6d,#c1121f);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;box-shadow:0 0 18px rgba(255,77,109,.35);}
+.logout-btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(255,77,109,.5);}
+.login-btn,.logout-btn{display:flex;align-items:center;justify-content:center;gap:10px;}
+
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1),transform 0.8s cubic-bezier(0.4,0,0.2,1);}
 .reveal.in{opacity:1;transform:translateY(0);}
