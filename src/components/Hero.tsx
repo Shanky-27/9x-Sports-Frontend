@@ -5,7 +5,7 @@ export default function Hero() {
       <div className="hero-media">
         <img
           id="hero-img"
-          src="/hero.png"
+          src="/heero.png"
           alt="9X Sports Elite Football Boot"
         />
       </div>

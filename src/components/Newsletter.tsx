@@ -1,6 +1,71 @@
 "use client";
 
+import { useState } from "react";
+
 export default function Newsletter() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubscribe = async () => {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail) {
+      alert("Please enter your email address.");
+      return;
+    }
+
+    // Basic frontend validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(normalizedEmail)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/newsletter/subscribe`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: normalizedEmail,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Something went wrong. Please try again.");
+        return;
+      }
+
+      // Already subscribed
+      if (data.message === "You're already subscribed to NX.") {
+        alert("You're already subscribed to NX! ⚡");
+      }
+
+      // New subscriber
+      else {
+        alert(
+          "Welcome to NX! ⚡\n\nYou're officially on the list. Check your inbox for a welcome email."
+        );
+
+        setEmail("");
+      }
+    } catch (error) {
+      console.error("Newsletter subscription error:", error);
+
+      alert("Unable to subscribe right now. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="newsletter-section">
       <div className="newsletter-inner">
@@ -21,8 +86,16 @@ export default function Newsletter() {
               type="email"
               className="newsletter-input"
               placeholder="Your email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleSubscribe();
+                }
+              }}
+              disabled={loading}
             />
-            <button className="newsletter-submit">Subscribe</button>
+            <button className="newsletter-submit"onClick={handleSubscribe} disabled={loading}>{loading ? "Subscribing..." : "Subscribe"}</button>
           </div>
 
           <p

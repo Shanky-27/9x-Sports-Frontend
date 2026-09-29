@@ -90,7 +90,7 @@ export default function Footer() {
 
       {/* BOTTOM */}
       <div className="footer-bottom">
-        <p>© 2025 9XSPORTS. All rights reserved.</p>
+        <p>© 2026 NX SPORTS PRIVATE LIMITED. All rights reserved.</p>
         <p>Designed for champions who demand the best.</p>
       </div>
 <FooterModal

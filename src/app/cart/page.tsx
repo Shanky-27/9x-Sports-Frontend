@@ -1,143 +1,111 @@
 "use client";
 
-import { useCart } from "@/src/context/CartContext";
+import { useCheckout } from "@/src/app/hooks/useCheckout";
 import { useRouter } from "next/navigation";
-import Cursor from "@/src/components/Cursor";
+import CheckoutSteps from "@/src/components/cart/CheckoutSteps";
+import CartItem from "@/src/components/cart/CartItem";
+import OrderSummary from "@/src/components/cart/OrderSummary";
+import AddressForm from "@/src/components/cart/AddressForm";
+import ShippingCard from "@/src/components/cart/ShippingCard";
+import SuccessCard from "@/src/components/cart/SuccessCard";
+import LoginModal from "@/src/components/cart/LoginModal";
 
 export default function CartPage() {
-  const {
-    cart,
-    addToCart,
-    decreaseQty,
-    removeFromCart,
-    clearCart,
-  } = useCart();
+const checkout = useCheckout();
+const router = useRouter();
 
-  const router = useRouter();
+if(checkout.step === 4){
+return (
+<section className="checkout-page">
+<LoginModal
+open={checkout.showLogin}
+onLogin={checkout.goLogin}
+onRegister={checkout.goRegister}
+/>
+<div className="success-center">
+<SuccessCard
+order={checkout.order}
+/>
+</div>
+</section>
+);
+}
 
-  // ✅ SAFE PRICE PARSER
-  const getPrice = (price: any) => {
-    if (typeof price === "number") return price;
-    return Number(String(price).replace(/[^0-9]/g, "")) || 0;
-  };
+return (  
+<section className="checkout-page">
+<LoginModal
+open={checkout.showLogin}
+onLogin={checkout.goLogin}
+onRegister={checkout.goRegister}
+/>
+<div className="checkout-container">
+<CheckoutSteps step={checkout.step} />
+<div className="checkout-grid">
+<div className="checkout-left">
+{checkout.step === 1 && (
+<>
+<h1>Your Cart</h1>
+{
+checkout.cart.length === 0 ?
+<div className="empty-cart">
 
-  // ✅ TOTAL CALCULATION
-  const total = cart.reduce((sum: number, item: any) => {
-    const price = getPrice(item.price);
-    const qty = item.qty || 1;
-    return sum + price * qty;
-  }, 0);
+<button
+className="btn-ghost"
+onClick={()=>router.push("/")}
+>
+Continue Shopping
+</button>
 
-  const handleCheckout = () => {
-    if (cart.length === 0) return;
+</div>
 
-    localStorage.setItem("checkoutCart", JSON.stringify(cart));
-    router.push("/checkout");
-  };
+:
 
-  return (
-    <>
-      <Cursor />
+checkout.cart.map((item:any)=>(
 
-      <div className="cart-page">
+<CartItem
+key={item.id + item.size}
+item={item}
+onIncrease={()=>checkout.add(item)}
+onDecrease={()=>
+checkout.decrease(item.id,item.size)
+}
+onRemove={()=>
+checkout.remove(item.id,item.size)
+}
+/>
+))
+}
+</>
+)}
+{checkout.step === 2 && (
+<AddressForm
+address={checkout.address}
+setAddress={checkout.setAddress}
+onBack={()=>checkout.setStep(1)}
+onNext={checkout.fetchShipping}
+loading={checkout.loading}
+/>
+)}
+{checkout.step === 3 && (
+<ShippingCard
+shipping={checkout.shipping}
+loading={checkout.loading}
+onBack={()=>checkout.setStep(2)}
+onPlace={checkout.placeOrder}
+/>
+)}
+</div>
+<OrderSummary
+cart={checkout.cart}
+total={checkout.total}
+shipping={checkout.shipping}
+step={checkout.step}
+onCheckout={checkout.startCheckout}
+/>
+</div>
 
-        {/* EMPTY CART */}
-        {cart.length === 0 ? (
-          <div className="empty-cart-premium">
-            <div className="empty-glow"></div>
+</div>
 
-            <div className="empty-icon">🛒</div>
-
-            <h2 className="empty-title">Your cart is empty</h2>
-
-            <p className="empty-subtitle">
-              Looks like you haven’t added anything yet.  
-              Discover premium gear built for performance.
-            </p>
-
-            <button
-              className="empty-cta"
-              onClick={() => router.push("/")}
-            >
-              Continue Shopping
-            </button>
-          </div>
-        ) : (
-          <>
-            {/* CART ITEMS */}
-            <div className="cart-list">
-              {cart.map((item: any) => (
-                <div
-                  key={`${item.id}-${item.size}`}   // ✅ FIXED KEY
-                  className="cart-item"
-                >
-                  <img
-                    src={item.image || "/hero.png"}
-                    alt={item.name}
-                    className="cart-img"
-                  />
-
-                  <div className="cart-info">
-                    <h3>{item.name}</h3>
-                    <h3>Size: {item.size}</h3>
-
-                    {/* ✅ SAFE PRICE DISPLAY */}
-                    <p>
-                      ₹{getPrice(item.price).toLocaleString("en-IN")}
-                    </p>
-
-                    {/* QTY CONTROLS */}
-                    <div className="qty-box">
-                      <button
-                        onClick={() =>
-                          decreaseQty(item.id, item.size)
-                        }
-                      >
-                        -
-                      </button>
-
-                      <span>{item.qty || 1}</span>
-
-                      <button
-                        onClick={() => addToCart(item)}
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* REMOVE */}
-                  <button
-                    className="remove-btn"
-                    onClick={() =>
-                      removeFromCart(item.id, item.size)
-                    }
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            {/* SUMMARY */}
-            <div className="cart-summary">
-              <h2>
-                Total: ₹{total.toLocaleString("en-IN")}
-              </h2>
-
-              <div className="cart-actions">
-                <button onClick={clearCart}>
-                  Clear
-                </button>
-
-                <button>
-                  Buy Now / Checkout
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-    </>
-  );
+</section>
+);
 }
