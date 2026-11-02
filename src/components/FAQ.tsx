@@ -133,7 +133,6 @@ NX Sports — Quality in Every Detail.
                 <div>
                   <div className="contact-label">Email</div>
                   <div className="contact-sub">nxsportsgearofficial@gmail.com</div>
-                  <a href="https://www.facebook.com/samayrain213/">shashank</a>
                 </div>
               </div>
 

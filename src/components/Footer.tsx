@@ -40,7 +40,7 @@ export default function Footer() {
   <FaFacebookF />
 </a>
 
-<a href="#" className="social-link" title="YouTube">
+<a href="https://www.youtube.com/@NXSportsGearOfficial" className="social-link" title="YouTube">
   <FaYoutube />
 </a>
           </div>
