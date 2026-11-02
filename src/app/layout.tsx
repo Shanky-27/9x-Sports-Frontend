@@ -6,10 +6,41 @@ import MobileNav from "@/src/components/MobileNav";
 import ScrollToHash from "@/src/components/ScrollToHash";
 import { CartProvider } from "@/src/context/CartContext";
 import Cursor from "../components/Cursor";
+
+
 export const metadata: Metadata = {
-  title: "NX Sports Private Limited",
-  description: "Built for Performance. Designed for Champions.",
+  metadataBase: new URL("https://www.nxsportsgear.com"),
+
+  title: {
+    default: "NXSportsGear | Sports Equipment & Accessories Online",
+    template: "%s | NXSportsGear",
+  },
+
+  description:
+    "Shop sports equipment and accessories online at NXSportsGear. Explore football boots, training essentials and sports gear at competitive prices.",
+
+  applicationName: "NXSportsGear",
+
+  openGraph: {
+    title: "NXSportsGear | Sports Equipment & Accessories",
+    description:
+      "Discover sports equipment and accessories at NXSportsGear. Gear up for your next game.",
+    url: "https://www.nxsportsgear.com/",
+    siteName: "NXSportsGear",
+    locale: "en_IN",
+    type: "website",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
+
 
 export default function RootLayout({
   children,

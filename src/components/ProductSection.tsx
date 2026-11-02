@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import ProductModal from "./ProductModal";
 import { useCart } from "@/src/context/CartContext";
 import { supabase } from "@/src/lib/supabase";
+import Link from "next/link";
+import { getProductPath } from "@/src/lib/product-seo";
 
 export default function ProductSection() {
 const [products, setProducts] = useState<any[]>([]);
@@ -243,8 +245,13 @@ const [products, setProducts] = useState<any[]>([]);
                 </div>
 
                 <div className="product-name">
-                  {p.name}
-                </div>
+  <Link
+    href={getProductPath(p)}
+    onClick={(e) => e.stopPropagation()}
+  >
+    {p.name}
+  </Link>
+</div>
 
                 {/* <div className="product-rating">
                   <span
