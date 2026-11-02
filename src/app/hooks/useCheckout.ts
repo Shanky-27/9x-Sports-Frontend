@@ -31,7 +31,9 @@ const {
 const API =
 process.env.NEXT_PUBLIC_API_URL;
 
-
+const [pickupAddresses, setPickupAddresses] = useState<any[]>([]);
+const [selectedPickup, setSelectedPickup] = useState<any>(null);
+const [pickupLoading, setPickupLoading] = useState(false);
 
 const [step,setStep]=useState(1);
 
@@ -46,7 +48,24 @@ const [order,setOrder]=useState<any>(null);
 
 const [reservationIds, setReservationIds] = useState<string[]>([]);
 
+const [couponCode, setCouponCode] = useState("");
+const [discount, setDiscount] = useState(0);
 
+const applyCoupon = (code: string): boolean => {
+  if (code.trim().toUpperCase() !== "NXELITE") {
+    return false;
+  }
+
+  setCouponCode("NXELITE");
+  setDiscount(Math.round(total * 0.10 * 100) / 100);
+
+  return true;
+};
+
+const removeCoupon = () => {
+  setCouponCode("");
+  setDiscount(0);
+};
 const [address,setAddress]=useState({
 
 name:"",
@@ -109,9 +128,59 @@ loadUser();
 
 
 },[]);
+useEffect(() => {
+  fetchPickupAddresses();
+}, []);
 
 
+const fetchPickupAddresses = async () => {
+  try {
+    setPickupLoading(true);
 
+    if (!API) {
+      throw new Error("API URL is missing");
+    }
+
+    const response = await fetch(`${API}/shipping/pickups/1`);
+    const data = await response.json();
+
+    console.log("PICKUP API RESPONSE:", data);
+
+    if (!response.ok || !data.success) {
+      throw new Error("Unable to fetch pickup addresses");
+    }
+
+    // Handle actual ShipLive response structure
+    const pickups = Array.isArray(data.pickups?.data?.data)
+      ? data.pickups.data.data
+      : Array.isArray(data.pickups?.data)
+        ? data.pickups.data
+        : Array.isArray(data.pickups)
+          ? data.pickups
+          : [];
+
+    console.log("EXTRACTED PICKUPS:", pickups);
+
+    if (pickups.length === 0) {
+      throw new Error("No warehouse pickup address found");
+    }
+
+    const activePickup =
+      pickups.find((item: any) => item.is_active === true) ||
+      pickups[0];
+
+    console.log("SELECTED PICKUP:", activePickup);
+
+    setPickupAddresses(pickups);
+    setSelectedPickup(activePickup);
+
+  } catch (error: any) {
+    console.error("PICKUP FETCH ERROR:", error);
+    toast.error(error.message || "Unable to load pickup addresses");
+  } finally {
+    setPickupLoading(false);
+  }
+};
 // PAYMENT ABD RAZORPAY
 const loadRazorpay = () => {
 
@@ -189,7 +258,11 @@ getPrice(item.price)*
 },
 0);
 
-
+useEffect(() => {
+  if (couponCode === "NXELITE") {
+    setDiscount(Math.round(total * 0.10 * 100) / 100);
+  }
+}, [total, couponCode]);
 
 
 
@@ -278,244 +351,185 @@ router.push(
 
 // SHIPPING API
 
-const fetchShipping=async()=>{
+const fetchShipping = async () => {
+  console.log("FETCH SHIPPING STARTED");
+
+  console.log("SELECTED PICKUP:", selectedPickup);
+  console.log("DELIVERY ADDRESS:", address);
+
+  if (!address.pincode) {
+    toast.error("Enter pincode");
+    return;
+  }
+
+  if (!selectedPickup) {
+    toast.error("Pickup address not available");
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    // Use the actual ShipLive warehouse pincode
+    const pickupPincode = Number(
+      selectedPickup.ppincode || selectedPickup.pincode
+    );
+
+    const deliveryPincode = Number(address.pincode);
+
+    if (!pickupPincode || !deliveryPincode) {
+      throw new Error("Invalid pickup or delivery pincode");
+    }
+
+    console.log("PICKUP PINCODE:", pickupPincode);
+    console.log("DELIVERY PINCODE:", deliveryPincode);
+
+    // STEP 1: CHECK SERVICEABILITY
+    const service = await fetch(
+      `${API}/shipping/serviceability`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ppincode: pickupPincode,
+          dpincode: deliveryPincode
+        })
+      }
+    );
+
+    const serviceData = await service.json();
+
+    console.log("SERVICEABILITY RESPONSE:", serviceData);
+
+    if (!service.ok || !serviceData.success) {
+      throw new Error(
+        serviceData.message || "Delivery not available"
+      );
+    }
+
+    // STEP 2: GET BEST SHIPPING RATE
+    const rate = await fetch(
+      `${API}/shipping/best-rate`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ppincode: pickupPincode,
+          dpincode: deliveryPincode,
+          paymentMode: "prepaid",
+
+          dimmension: cart.map((item: any) => ({
+            length: 22,
+            width: 18,
+            height: 8,
+            weight: 0.8,
+            qty: item.qty || 1
+          })),
+
+          productCode: 15,
+          invoiceValue: total,
+          insurance: false,
+          appointment: false
+        })
+      }
+    );
+
+    const rateData = await rate.json();
+
+    console.log(
+      "BEST RATE RESPONSE:",
+      rateData
+    );
+
+    if (!rate.ok || !rateData.success) {
+      throw new Error(
+        rateData.message || "Shipping unavailable"
+      );
+    }
+
+    const recommended = rateData.result?.recommended;
 
+    if (!recommended) {
+      throw new Error("Recommended shipping rate not found");
+    }
 
-if(!address.pincode){
+    // STEP 3: SAVE SHIPPING AND MOVE TO STEP 3
+    setShipping(recommended);
 
+    console.log("SHIPPING SAVED:", recommended);
+    console.log("MOVING CHECKOUT TO STEP 3");
 
-toast.error(
-"Enter pincode"
-);
+    setStep(3);
 
+  } catch (error: any) {
+    console.error("FETCH SHIPPING ERROR:", error);
 
-return;
+    toast.error(
+      error.message || "Shipping calculation failed"
+    );
 
-
-}
-
-
-
-
-try{
-
-
-setLoading(true);
-
-
-
-// SERVICEABILITY
-
-const service =
-await fetch(
-
-`${API}/shipping/serviceability`,
-
-{
-
-method:"POST",
-
-headers:{
-
-"Content-Type":
-"application/json"
-
-},
-
-body:JSON.stringify({
-
-ppincode:400078,
-
-dpincode:Number(address.pincode)
-
-})
-
-}
-
-);
-
-
-
-const serviceData =
-await service.json();
-
-console.log(serviceData);
-
-if(!serviceData.success){
-
-
-toast.error(
-"Delivery not available"
-);
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-// BEST RATE
-
-
-const rate =
-await fetch(
-
-`${API}/shipping/best-rate`,
-
-{
-
-method:"POST",
-
-headers:{
-
-"Content-Type":
-"application/json"
-
-},
-
-
-body:JSON.stringify({
-
-
-ppincode:400078,
-
-dpincode:Number(address.pincode),
-
-
-paymentMode:
-"prepaid",
-
-
-
-dimmension:
-
-cart.map(item=>({
-
-
-length:22,
-
-width:18,
-
-height:8,
-
-weight:0.8,
-
-qty:item.qty || 1
-
-
-})),
-
-
-
-productCode:15,
-
-
-invoiceValue:total,
-
-
-insurance:false,
-
-
-appointment:false
-
-
-
-})
-
-
-}
-
-
-);
-
-
-
-const rateData =
-await rate.json();
-console.log(
-"BEST RATE RESPONSE",
-JSON.stringify(rateData,null,2)
-);
-
-if(!rateData.success){
-
-
-toast.error(
-"Shipping unavailable"
-);
-
-
-return;
-
-
-}
-
-
-
-setShipping(
-rateData.result.recommended
-);
-
-
-
-setStep(3);
-
-
-
-}
-
-
-catch(err){
-
-
-console.log(err);
-
-
-toast.error(
-"Shipping error"
-);
-
-
-}
-
-
-
-finally{
-
-
-setLoading(false);
-
-
-}
-
-
-
+  } finally {
+    setLoading(false);
+  }
 };
 
 
 
+const getCostBreakdown = () => {
+  const itemsSubtotal = Number(total || 0);
+  const discountAmount = Number(discount || 0);
+  const shippingAmount = Number(shipping?.total || 0);
 
+  // Future charges: keep 0 until actually applicable
+  const handling = 0;
+  const packaging = 0;
+  const paymentGateway = 0;
+  const otherCharges: {
+    label: string;
+    amount: number;
+  }[] = [];
 
+  const otherTotal = otherCharges.reduce(
+    (sum, charge) => sum + Number(charge.amount || 0),
+    0
+  );
 
+  const grandTotal =
+    Math.max(0, itemsSubtotal - discountAmount) +
+    shippingAmount +
+    handling +
+    packaging +
+    paymentGateway +
+    otherTotal;
 
-
-
+  return {
+    itemsSubtotal,
+    discount: discountAmount,
+    shipping: shippingAmount,
+    handling,
+    packaging,
+    paymentGateway,
+    otherCharges,
+    grandTotal,
+    amountPaid: grandTotal,
+    balanceDue: 0,
+  };
+};
 
 const verifyPaymentAndCreateOrder = async (
   razorpayResponse: any,
   token: string,
   orderReference: string,
   reservationIdsToConfirm: string[]
+  
 ) => {
   try {
     setLoading(true);
-
+const costBreakdown = getCostBreakdown();
     const response =
 await fetch(
 
@@ -536,8 +550,16 @@ headers:{
 body:JSON.stringify({
 cart:cart,
 
-pickupId:1,
+pickupId: selectedPickup?.id,
 
+      razorpay_payment_id:
+        razorpayResponse.razorpay_payment_id,
+
+      razorpay_order_id:
+        razorpayResponse.razorpay_order_id,
+
+      razorpay_signature:
+        razorpayResponse.razorpay_signature,
 
 
 
@@ -576,7 +598,7 @@ isSaved:false
 
 
 
-
+costBreakdown: costBreakdown,
 
 
 shipment:{
@@ -592,8 +614,7 @@ paymentMode:
 orderReference:
 `ORD${Date.now().toString().slice(-12)}`,
 
-invoiceVal:
-total,
+invoiceVal: Math.max(0, total - discount),
 
 
 subProductCategory:
@@ -771,296 +792,6 @@ ewayBill:""
   }
 };
 
-// const placeOrder = async () => {
-
-//   try {
-
-//     setLoading(true);
-
-
-//     /*
-//     ==========================================
-//     GET USER TOKEN
-//     ==========================================
-//     */
-
-//     const token =
-//       (
-//         await supabase.auth.getSession()
-//       )
-//         .data
-//         .session
-//         ?.access_token;
-
-
-//     if (!token) {
-
-//       toast.error(
-//         "Please login again"
-//       );
-
-//       setLoading(false);
-
-//       return;
-
-//     }
-
-
-//     /*
-//     ==========================================
-//     LOAD RAZORPAY
-//     ==========================================
-//     */
-// const shippingCharge =
-//   Number(shipping?.total || 0);
-
-// const payableTotal =
-//   total + shippingCharge;
-
-// console.log("Razorpay Subtotal:", total);
-// console.log("Razorpay Shipping:", shippingCharge);
-// console.log("Razorpay Final Total:", payableTotal);
-//     const razorpayLoaded =
-//       await loadRazorpay();
-
-
-//     if (!razorpayLoaded) {
-
-//       toast.error(
-//         "Unable to load Razorpay"
-//       );
-
-//       setLoading(false);
-
-//       return;
-
-//     }
-
-
-//     /*
-//     ==========================================
-//     CREATE RAZORPAY ORDER
-//     ==========================================
-//     */
-
-//     const orderReference =
-//       `ORD${Date.now()
-//         .toString()
-//         .slice(-12)}`;
-
-
-//     const razorpayResponse =
-//       await fetch(
-//         `${API}/payment/create-order`,
-//         {
-
-//           method: "POST",
-
-//           headers: {
-
-//             "Content-Type":
-//               "application/json",
-
-//             "Authorization":
-//               `Bearer ${token}`
-
-//           },
-
-//           body:
-//             JSON.stringify({
-
-//               amount:
-//                 payableTotal,
-
-//               receipt:
-//                 orderReference
-
-//             })
-
-//         }
-//       );
-
-
-//     const razorpayData =
-//       await razorpayResponse.json();
-
-
-//     if (
-//       !razorpayResponse.ok ||
-//       !razorpayData.success
-//     ) {
-
-//       toast.error(
-//         razorpayData.message ||
-//         "Unable to start payment"
-//       );
-
-//       setLoading(false);
-
-//       return;
-
-//     }
-
-
-//     /*
-//     ==========================================
-//     RAZORPAY CHECKOUT
-//     ==========================================
-//     */
-
-//     const options = {
-
-//       key:
-//         process.env
-//           .NEXT_PUBLIC_RAZORPAY_KEY_ID,
-
-//       amount:
-//         razorpayData.order.amount,
-
-//       currency:
-//         razorpayData.order.currency,
-
-//       name:
-//         "NX Sports Gear",
-
-//       description:
-//         `Order ${orderReference}`,
-
-//       order:
-//         razorpayData.order.id,
-
-//       prefill: {
-
-//         name:
-//           address.name,
-
-//         email:
-//           address.email,
-
-//         contact:
-//           address.mobile
-
-//       },
-
-//       notes: {
-
-//         orderReference
-
-//       },
-
-//       theme: {
-
-//         color:
-//           "#000000"
-
-//       },
-
-
-//       /*
-//       ==========================================
-//       PAYMENT SUCCESS CALLBACK
-//       ==========================================
-//       */
-
-//       handler:
-//         async (
-//           response: any
-//         ) => {
-
-//           await verifyPaymentAndCreateOrder(
-//             response,
-//             token,
-//             orderReference
-//           );
-
-//         },
-
-
-//       /*
-//       ==========================================
-//       USER CLOSES RAZORPAY
-//       ==========================================
-//       */
-
-//       modal: {
-
-//         ondismiss: () => {
-
-//           setLoading(false);
-
-//           toast.error(
-//             "Payment cancelled"
-//           );
-
-//         }
-
-//       }
-
-//     };
-
-
-//     const razorpay =
-//       new window.Razorpay(
-//         options
-//       );
-
-
-//     /*
-//     ==========================================
-//     PAYMENT FAILURE
-//     ==========================================
-//     */
-
-//     razorpay.on(
-//       "payment.failed",
-//       (response: any) => {
-
-//         console.log(
-//           "RAZORPAY PAYMENT FAILED:",
-//           response
-//         );
-
-
-//         setLoading(false);
-
-
-//         toast.error(
-//           response.error
-//             ?.description ||
-//           "Payment failed"
-//         );
-
-//       }
-//     );
-
-
-//     /*
-//     ==========================================
-//     OPEN RAZORPAY
-//     ==========================================
-//     */
-
-//     razorpay.open();
-
-
-//   } catch (error) {
-
-//     console.error(
-//       "PLACE ORDER ERROR:",
-//       error
-//     );
-
-
-//     setLoading(false);
-
-
-//     toast.error(
-//       "Unable to start payment"
-//     );
-
-//   }
-
-// };
 const confirmReservations = async (
   ids: string[]
 ) => {
@@ -1438,9 +1169,10 @@ activeReservationIds =
         shipping?.total || 0
       );
 
+const discountedSubtotal = Math.max(0, total - discount);
 
-    const payableTotal =
-      total + shippingCharge;
+const payableTotal =
+  discountedSubtotal + shippingCharge;
 
 
     console.log(
@@ -1563,9 +1295,7 @@ activeReservationIds =
         `Order ${orderReference}`,
 
 
-      order:
-        razorpayData.order.id,
-
+order_id: razorpayData.order.id,
 
       prefill: {
 
@@ -1777,7 +1507,10 @@ return {
 
 cart,
 
-
+ couponCode,
+  discount,
+  applyCoupon,
+removeCoupon,
 add:addToCart,
 
 decrease:decreaseQty,
@@ -1831,8 +1564,12 @@ placeOrder,
 
 goLogin,
 
-goRegister
-
+goRegister,
+pickupAddresses,
+selectedPickup,
+setSelectedPickup,
+pickupLoading,
+fetchPickupAddresses,
 
 
 };

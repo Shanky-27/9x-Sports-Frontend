@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { User, Mail, Phone, Save, LogOut } from "lucide-react";
+import { User, Mail, Phone, Save, LogOut, Package } from "lucide-react";
 import { supabase } from "@/src/lib/supabase";
-
+import Link from "next/link";
 export default function ProfilePage() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -130,7 +130,22 @@ export default function ProfilePage() {
           <Save size={18}/>
           {loading ? " Saving..." : " Save Changes"}
         </button>
-
+<Link
+  href="/my-orders"
+  className="login-btn"
+  style={{
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    textDecoration: "none",
+    marginTop: "12px",
+    marginBottom: "12px",
+  }}
+>
+  <Package size={18} />
+  My Orders
+</Link>
         <button
           className="logout-btn"
           onClick={handleLogout}

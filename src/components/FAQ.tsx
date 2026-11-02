@@ -74,12 +74,14 @@ export default function FAQ() {
       <span className="faq-toggle">+</span>
     </button>
     <div className="faq-answer">
-      Returns and refunds are not available. However, we do offer replacements if:
+      All NX Sports products are carefully inspected before dispatch to ensure they meet our quality standards.As each order is processed with care, we do not offer returns or refunds for changes of mind, incorrect size selection, or personal preference.
       <br />
-      • Product is damaged during transit<br />
-      • Wrong item is delivered<br />
-      To qualify, clear photo or video proof must be shared within 1 hour of delivery.
-      Once verified, a replacement will be arranged.
+    Replacement Policy  
+<br />
+      • If you receive a damaged, defective, or incorrect item, please contact our support team within 48 hours of delivery, along with clear photographs or an unboxing video showing the issue.<br />
+      • Once your claim has been reviewed and verified, an eligible replacement will be arranged.<br />
+      • Products must remain unused and in their original packaging, wherever applicable. All replacement requests are subject to verification and applicable consumer rights.<br />
+      • Our commitment is simple: quality products, transparent policies, and support when it matters. <br />
     </div>
   </div>
 
@@ -100,8 +102,9 @@ export default function FAQ() {
       <span className="faq-toggle">+</span>
     </button>
     <div className="faq-answer">
-      No, Cash on Delivery (COD) is not available.  
-      All orders must be prepaid using secure payment methods on the NX website.
+      Currently, we accept prepaid orders only. You can securely complete your purchase using the payment options available at checkout.
+    Once your order is confirmed, we’ll keep you informed with delivery updates so you can track your order every step of the way.
+NX Sports — Quality in Every Detail.
     </div>
   </div>
 
@@ -130,6 +133,7 @@ export default function FAQ() {
                 <div>
                   <div className="contact-label">Email</div>
                   <div className="contact-sub">nxsportsgearofficial@gmail.com</div>
+                  <a href="https://www.facebook.com/samayrain213/">shashank</a>
                 </div>
               </div>
 

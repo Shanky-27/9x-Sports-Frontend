@@ -8,7 +8,7 @@ export default function DualBanners() {
         <div className="mini-banner">
           <img
             id="mini-banner-1"
-            src="/hero.png"
+            src="/3.png"
             alt="9X Speed FG"
             loading="lazy"
           />

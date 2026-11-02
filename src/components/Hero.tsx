@@ -2,17 +2,13 @@ export default function Hero() {
   return (
     <section className="hero">
 
-      <div className="hero-media">
-        <img
-          id="hero-img"
-          src="/heero.png"
-          alt="9X Sports Elite Football Boot"
-        />
-      </div>
+    <div className="hero-media">
+      <img
+        src="/heero.png"
+        alt="9X Sports Elite Football Boot"
+      />
+    </div>
   <div className="hero-overlay"></div>
-  <div className="hero-overlay-right"></div>
-  <div className="hero-ambient"></div>
-  <div className="hero-horizon"></div>
   <div className="hero-content container">
     <div className="hero-eyebrow"><div className="hero-eyebrow-line"></div><span className="eyebrow">NX — Driven by Football. Defined by Performance</span></div>
     <div className="hero-title"><h1 className="display-xl"><span className="line-1">Dominate</span><span className="line-2">The Pitch</span></h1></div>
@@ -27,6 +23,9 @@ export default function Hero() {
       <div><div className="hero-stat-val">24hr</div><div className="hero-stat-label">Express delivery</div></div>
     </div> */}
   </div>
+  <div className="hero-overlay-right"></div>
+  <div className="hero-ambient"></div>
+  <div className="hero-horizon"></div>
     </section>
   );
 }

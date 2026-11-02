@@ -1,20 +1,78 @@
 "use client";
-
+import { useState, useEffect } from "react";
+const SALE_DURATION = 8 * 60 * 60 * 1000;
+const SALE_END_KEY = "nxelite-sale-end-time";
 export default function FlashSale() {
+  const [timeLeft, setTimeLeft] = useState(0);
+  const [initialized, setInitialized] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-function copyCode() {
-  navigator.clipboard?.writeText("NXELITE").catch(() => {});
+  // Initialize and run the 8-hour countdown
 
-  const btn = document.querySelector(".promo-copy-btn");
+useEffect(() => {
+  const NEW_SALE_END_KEY = "nxelite-sale-end-time-8h-v2";
+  let endTime: number;
 
-  if (!btn) return;
+  try {
+    const savedEndTime = localStorage.getItem(NEW_SALE_END_KEY);
+    const savedTime = Number(savedEndTime);
 
-  btn.textContent = "✓ Copied!";
+    if (savedTime > Date.now()) {
+      endTime = savedTime;
+    } else {
+      endTime = Date.now() + SALE_DURATION;
+      localStorage.setItem(NEW_SALE_END_KEY, String(endTime));
+    }
+  } catch {
+    endTime = Date.now() + SALE_DURATION;
+  }
 
-  setTimeout(() => {
-    btn.textContent = "Copy Code";
-  }, 2000);
-}
+  const updateTimer = () => {
+    const now = Date.now();
+
+    if (now >= endTime) {
+      endTime = now + SALE_DURATION;
+
+      try {
+        localStorage.setItem(NEW_SALE_END_KEY, String(endTime));
+      } catch {
+        // Continue without localStorage.
+      }
+    }
+
+    setTimeLeft(endTime - now);
+    setInitialized(true);
+  };
+
+  updateTimer();
+
+  const interval = window.setInterval(updateTimer, 1000);
+
+  return () => window.clearInterval(interval);
+}, []);
+
+
+  // Convert remaining milliseconds into hours, minutes, seconds
+  const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+  const minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+  const seconds = Math.floor((timeLeft / 1000) % 60);
+
+  const formatTime = (value: number) =>
+    String(value).padStart(2, "0");
+
+  // Copy coupon code
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText("NXELITE");
+      setCopied(true);
+
+      window.setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <section className="flash-section" id="offers-section">
@@ -30,18 +88,18 @@ function copyCode() {
             </div>
 
             <h2 className="flash-title">
-              Up to <span>40%</span><br />Off Boots
+              Up to <span>10%</span><br />Off Boots
             </h2>
 
             <p className="flash-desc">
-              For a limited time, grab premium NX Sports boots at our biggest discount of the season.
+             Experience premium performance. Get your NX Sports boots at an exclusive price for a limited time.
             </p>
 
             <div className="promo-display">
               <div className="promo-code-val">NXELITE</div>
 
-              <button className="promo-copy-btn" onClick={copyCode}>
-                Copy Code
+              <button type="button"  className="promo-copy-btn" onClick={copyCode}>
+                {copied ? "✓ Copied!":"Copy Code"}
               </button>
             </div>
 
@@ -55,7 +113,7 @@ function copyCode() {
           </div>
 
           {/* RIGHT */}
-          <div className="flash-right">
+          {/* <div className="flash-right">
 
             <p className="flash-small" style={{ marginBottom: "12px" }}>
               Sale ends in
@@ -63,17 +121,23 @@ function copyCode() {
 
             <div className="countdown-grid">
               <div className="cd-block">
-                <div className="cd-num" id="cd-h">08</div>
+                <div className="cd-num">
+                  {initialized ? formatTime(hours) : "--"}
+                </div>
                 <div className="cd-label">HRS</div>
               </div>
 
               <div className="cd-block">
-                <div className="cd-num" id="cd-m">43</div>
+                <div className="cd-num">
+                  {initialized ? formatTime(minutes) : "--"}
+                </div>
                 <div className="cd-label">MIN</div>
               </div>
 
               <div className="cd-block">
-                <div className="cd-num" id="cd-s">21</div>
+                <div className="cd-num">
+                  {initialized ? formatTime(seconds) : "--"}
+                </div>
                 <div className="cd-label">SEC</div>
               </div>
             </div>
@@ -82,7 +146,7 @@ function copyCode() {
               *Selected items. T&C apply.
             </p>
 
-          </div>
+          </div> */}
 
         </div>
 

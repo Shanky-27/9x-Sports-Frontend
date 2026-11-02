@@ -371,7 +371,6 @@ const contentMap: any = {
       <h5>13. Contact Us</h5>
       <p><strong>NX Sports Gear Private Ltd.</strong></p>
       <p>📧 Email: nxsportsgearofficial@gmail.com</p>
-      <p>🌐 Website: Official Website Coming Soon</p>
       <p>📍 Mumbai, Maharashtra, India</p>
     </>
   ),

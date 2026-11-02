@@ -51,7 +51,7 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Shop</h4>
           <ul>
-            <li><a href="#">Football Boots</a></li>
+            <li><a href="#products-section">Football Boots</a></li>
             {/* <li><a href="#">Footballs</a></li>
             <li><a href="#">Jerseys & Kits</a></li>
             <li><a href="#">GK Gloves</a></li>
@@ -64,10 +64,10 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Help</h4>
           <ul>
-            <li><a href="#">Track Order</a></li>
+            <li><a href="/my-orders">Track Order</a></li>
             {/* <li><a href="#">Returns & Exchanges</a></li> */}
             <li><a href="#">Sizing Guide</a></li>
-            <li><a href="#">FAQ</a></li>
+            <li><a href="#support-section">FAQ</a></li>
             {/* <li><a href="#">Contact Us</a></li>
             <li><a href="#">Shipping Info</a></li> */}
           </ul>

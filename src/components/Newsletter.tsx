@@ -107,7 +107,7 @@ export default function Newsletter() {
               marginTop: "12px",
             }}
           >
-            We respect your privacy. Unsubscribe any time.
+            Your privacy. Our priority.
           </p>
         </div>
 

@@ -26,11 +26,11 @@ export default function Home() {
       <MobileNav />
       <Hero />
       <MarqueeBand />
-      <Categories />
+      {/* <Categories /> */}
       <FeaturedBanner />
       <ProductSection />
       <ProductModal/>
-      <DualBanners /> 
+      {/* <DualBanners />  */}
       <FlashSale /> 
       {/* <BrandStrip /> */}
       <ProcessStrip />

@@ -50,16 +50,16 @@ const [products, setProducts] = useState<any[]>([]);
       <div className="container">
         <div className="section-header-flex reveal in">
           <div>
-            <p className="eyebrow">Featured Collection</p>
+            {/* <p className="eyebrow">Featured Collection</p> */}
 
             <h2
               className="display-md"
               style={{
                 marginTop: 10,
-                color: "var(--c-chrome-hi)",
+                color: "var(--c-blue)",
               }}
             >
-              Elite Arsenal
+              Featured Collection
             </h2>
           </div>
 

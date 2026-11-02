@@ -7,7 +7,7 @@ export default function FeaturedBanner() {
 
         <img
           id="feat-img"
-          src="/hero.png"
+          src="/3.jpeg"
           alt="9X Sports Speed Collection"
           loading="lazy"
         />
@@ -16,7 +16,7 @@ export default function FeaturedBanner() {
         <div className="feat-banner-glow"></div>
 
         <div className="feat-banner-content">
-          <p className="eyebrow">New Season — 2025</p>
+          <p className="eyebrow">New Season — 2026</p>
 
           <h2 className="feat-banner-title">
             The <em>New</em><br />
@@ -25,7 +25,8 @@ export default function FeaturedBanner() {
           </h2>
 
           <p className="body-sm" style={{ marginBottom: 24, maxWidth: 340 }}>
-            Engineered for speed. Designed to dominate. The next generation of Indian football starts here.
+            Engineered for speed. Built to dominate. Born in India, ready for the world.
+The next generation of Indian football starts with NX.
           </p>
 
           <a href="#products-section" className="btn-primary">

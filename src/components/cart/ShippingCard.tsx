@@ -1,145 +1,49 @@
 interface Props {
+  shipping: any;
 
-shipping:any;
+  loading: boolean;
 
-loading:boolean;
+  onBack: () => void;
 
-onBack:()=>void;
-
-onPlace:()=>void;
-
+  onPlace: () => void;
 }
-
-
 
 export default function ShippingCard({
+  shipping,
 
-shipping,
+  loading,
 
-loading,
+  onBack,
 
-onBack,
+  onPlace,
+}: Props) {
+  return (
+    <div className="shipping-card">
+      <h2>Recommended Delivery</h2>
 
-onPlace
+      <div className="courier-box">
+        <div>
+          <h3>{shipping?.carrierName || "Courier"}</h3>
 
-}:Props){
+          <p>{shipping?.mode || "Express"}</p>
+        </div>
 
+        <div className="delivery-price">
+          <h3>₹{shipping?.total || 0}</h3>
 
+          <p>{shipping?.tatDays || "--"} Days</p>
+        </div>
+      </div>
 
-return (
+      <div className="form-actions">
+        <button className="secondary-btn" onClick={onBack}>
+          Back
+        </button>
 
-<div className="shipping-card">
-
-
-
-<h2>
-Recommended Delivery
-</h2>
-
-
-
-<div className="courier-box">
-
-
-<div>
-
-
-<h3>
-
-{shipping?.carrierName ||
-"Courier"}
-
-</h3>
-
-
-<p>
-
-{shipping?.mode ||
-"Express"}
-
-</p>
-
-
-</div>
-
-
-
-<div className="delivery-price">
-
-
-<h3>
-
-₹{shipping?.total || 0}
-
-</h3>
-
-
-<p>
-
-{shipping?.tatDays || "--"} Days
-
-</p>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-<div className="form-actions">
-
-
-<button
-
-className="secondary-btn"
-
-onClick={onBack}
-
->
-
-Back
-
-</button>
-
-
-
-
-<button
-
-className="primary-btn"
-
-onClick={onPlace}
-
->
-
-{
-
-loading
-
-?
-
-"Creating..."
-
-:
-
-"Place Order"
-
-}
-
-
-</button>
-
-
-
-</div>
-
-
-
+        <button className="primary-btn" onClick={onPlace} disabled={loading}>
+          {loading ? "Creating..." : "Place Order"}
+        </button>
+      </div>
 </div>
 
 );

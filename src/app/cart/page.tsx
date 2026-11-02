@@ -78,13 +78,23 @@ checkout.remove(item.id,item.size)
 </>
 )}
 {checkout.step === 2 && (
-<AddressForm
-address={checkout.address}
-setAddress={checkout.setAddress}
-onBack={()=>checkout.setStep(1)}
-onNext={checkout.fetchShipping}
-loading={checkout.loading}
-/>
+  <AddressForm
+    address={checkout.address}
+    setAddress={checkout.setAddress}
+    onBack={() => checkout.setStep(1)}
+
+    setPickupAddress={checkout.setSelectedPickup}
+
+    onNext={(pickup) => {
+      console.log("WAREHOUSE RECEIVED:", pickup);
+
+      checkout.setSelectedPickup(pickup);
+
+      checkout.fetchShipping();
+    }}
+
+    loading={checkout.loading}
+  />
 )}
 {checkout.step === 3 && (
 <ShippingCard
@@ -96,11 +106,15 @@ onPlace={checkout.placeOrder}
 )}
 </div>
 <OrderSummary
-cart={checkout.cart}
-total={checkout.total}
-shipping={checkout.shipping}
-step={checkout.step}
-onCheckout={checkout.startCheckout}
+  cart={checkout.cart}
+  total={checkout.total}
+  shipping={checkout.shipping}
+  step={checkout.step}
+  onCheckout={checkout.startCheckout}
+  discount={checkout.discount}
+  couponCode={checkout.couponCode}
+  applyCoupon={checkout.applyCoupon}
+  removeCoupon={checkout.removeCoupon}
 />
 </div>
 
