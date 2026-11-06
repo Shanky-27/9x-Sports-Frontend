@@ -467,8 +467,20 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .faq-question:hover{color:var(--c-blue-hi);}
 .faq-toggle{width:22px;height:22px;flex-shrink:0;border:1px solid var(--c-border-hi);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--c-text2);transition:transform var(--transition),background var(--transition),border-color var(--transition),color var(--transition);}
 .faq-item.open .faq-toggle{transform:rotate(45deg);background:rgba(34,103,217,0.12);border-color:var(--c-blue);color:var(--c-blue-hi);}
-.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1),padding 0.3s;font-size:0.9rem;color:var(--c-text2);line-height:1.75;}
-.faq-item.open .faq-answer{max-height:180px;padding-bottom:20px;}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.3s;
+  font-size: 0.9rem;
+  color: var(--c-text2);
+  line-height: 1.75;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 1000px;
+  padding-bottom: 20px;
+}
 .faq-contact-card{background:var(--c-surface);border:1px solid rgba(34,103,217,0.10);border-radius:var(--r-lg);padding:40px;position:relative;overflow:hidden;}
 .faq-contact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--c-blue),var(--c-violet));}
 .faq-contact-card h3{font-family:var(--font-display);font-size:1.8rem;font-weight:800;text-transform:uppercase;color:var(--c-chrome-hi);margin-bottom:12px;}
@@ -478,6 +490,27 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .contact-icon{width:38px;height:38px;background:var(--c-surface2);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
 .contact-label{font-family:var(--font-display);font-size:0.95rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--c-chrome);}
 .contact-sub{font-size:0.78rem;color:var(--c-text3);}
+.faq-subheading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-chrome-hi);
+  margin: 18px 0 10px;
+}
+
+.faq-policy-list {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.faq-policy-list li {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+.faq-policy-footer {
+  margin-top: 15px;
+  font-weight: 600;
+}
 
 /* FOOTER */
 .footer{background:var(--c-surface);border-top:1px solid rgba(34,103,217,0.10);padding:80px 5% 40px;position:relative;overflow:hidden;}

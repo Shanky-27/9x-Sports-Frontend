@@ -4,6 +4,7 @@ import { useState } from "react";
 import FooterModal from "./FooterModal";
 export default function Footer() {
   const [modalType, setModalType] = useState<string | null>(null);
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
   return (
     <footer className="footer">
 
@@ -66,7 +67,13 @@ export default function Footer() {
           <ul>
             <li><a href="/my-orders">Track Order</a></li>
             {/* <li><a href="#">Returns & Exchanges</a></li> */}
-            <li><a href="#">Sizing Guide</a></li>
+            <li> <a
+    href="#"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowSizeGuide(true);
+    }}
+  >Sizing Guide</a></li>
             <li><a href="#support-section">FAQ</a></li>
             {/* <li><a href="#">Contact Us</a></li>
             <li><a href="#">Shipping Info</a></li> */}
@@ -97,6 +104,39 @@ export default function Footer() {
   type={modalType}
   onClose={() => setModalType(null)}
 />
+{showSizeGuide && (
+        <div
+          className="size-guide-overlay"
+          onClick={() => setShowSizeGuide(false)}
+        >
+          <div
+            className="size-guide-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Football boot size guide"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="size-guide-header">
+              <h3>Size Guide</h3>
+
+              <button
+                type="button"
+                className="size-guide-close"
+                onClick={() => setShowSizeGuide(false)}
+                aria-label="Close size guide"
+              >
+                ✕
+              </button>
+            </div>
+
+            <img
+              className="size-guide-image"
+              src="/nx-size-chart.jpeg"
+              alt="Football boot size chart"
+            />
+          </div>
+        </div>
+      )}
     </footer>
   );
 }

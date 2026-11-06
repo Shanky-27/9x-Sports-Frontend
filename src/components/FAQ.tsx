@@ -3,7 +3,17 @@
 const toggleFaq = (el: HTMLButtonElement) => {
   const item = el.parentElement;
   if (!item) return;
-  item.classList.toggle("open");
+
+  const answer = item.querySelector(".faq-answer") as HTMLElement | null;
+  if (!answer) return;
+
+  const isOpen = item.classList.toggle("open");
+
+  if (isOpen) {
+    answer.style.maxHeight = `${answer.scrollHeight}px`;
+  } else {
+    answer.style.maxHeight = "0px";
+  }
 };
 
 export default function FAQ() {
@@ -68,23 +78,55 @@ export default function FAQ() {
     </div>
   </div>
 
-  <div className="faq-item">
-    <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
-      Do you offer returns, refunds, or replacements?
-      <span className="faq-toggle">+</span>
-    </button>
-    <div className="faq-answer">
-      All NX Sports products are carefully inspected before dispatch to ensure they meet our quality standards.As each order is processed with care, we do not offer returns or refunds for changes of mind, incorrect size selection, or personal preference.
-      <br />
-    Replacement Policy  
-<br />
-      • If you receive a damaged, defective, or incorrect item, please contact our support team within 48 hours of delivery, along with clear photographs or an unboxing video showing the issue.<br />
-      • Once your claim has been reviewed and verified, an eligible replacement will be arranged.<br />
-      • Products must remain unused and in their original packaging, wherever applicable. All replacement requests are subject to verification and applicable consumer rights.<br />
-      • Our commitment is simple: quality products, transparent policies, and support when it matters. <br />
-    </div>
-  </div>
+<div className="faq-item">
+  <button
+    className="faq-question"
+    onClick={(e) => toggleFaq(e.currentTarget)}
+  >
+    Do you offer returns, refunds, or replacements?
+    <span className="faq-toggle">+</span>
+  </button>
 
+  <div className="faq-answer">
+    <p>
+      All NX Sports products are carefully inspected before dispatch
+      to ensure they meet our quality standards.
+    </p>
+
+    <p>
+      As each order is processed with care, we do not offer returns
+      or refunds for changes of mind, incorrect size selection, or
+      personal preference.
+    </p>
+
+    <h4 className="faq-subheading">Replacement Policy</h4>
+
+    <ul className="faq-policy-list">
+      <li>
+        If you receive a damaged, defective, or incorrect item,
+        please contact our support team within 48 hours of delivery,
+        along with clear photographs or an unboxing video showing
+        the issue.
+      </li>
+
+      <li>
+        Once your claim has been reviewed and verified, an eligible
+        replacement will be arranged.
+      </li>
+
+      <li>
+        Products must remain unused and in their original packaging,
+        wherever applicable. All replacement requests are subject
+        to verification and applicable consumer rights.
+      </li>
+    </ul>
+
+    <p className="faq-policy-footer">
+      Our commitment is simple: quality products, transparent
+      policies, and support when it matters.
+    </p>
+  </div>
+</div>
   <div className="faq-item">
     <button className="faq-question" onClick={(e) => toggleFaq(e.currentTarget)}>
       How do I track my order?
