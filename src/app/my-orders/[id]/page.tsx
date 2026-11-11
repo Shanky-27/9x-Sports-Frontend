@@ -253,6 +253,8 @@ export default function OrderDetailsPage() {
 
   return (
     <main className="my-orders">
+     <div className="order-details-container">
+
       <Link href="/my-orders" className="back-orders">
         ← Back to My Orders
       </Link>
@@ -497,6 +499,7 @@ export default function OrderDetailsPage() {
           </>
         )}
       </section>
+      </div>
     </main>
   );
 }

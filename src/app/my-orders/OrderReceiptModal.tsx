@@ -265,7 +265,7 @@ export default function OrderReceiptModal({
 
           <div className="receipt-header-brand">
             <img
-              src="/ebill.png"
+              src="https://vhjphwsbneabpsoxyxti.supabase.co/storage/v1/object/public/logos/ll.png"
               alt="NX New Experience Logo"
               className="receipt-logo"
               crossOrigin="anonymous"
