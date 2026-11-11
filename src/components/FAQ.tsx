@@ -173,17 +173,22 @@ NX Sports — Quality in Every Detail.
               <div className="contact-option">
                 <div className="contact-icon">📧</div>
                 <div>
+                    <a
+    href="mailto:nxsportsgearofficial@gmail.com?subject=Support%20Request%20-%20NX%20Sports"
+    className="contact-link"
+    style={{ textDecoration: "none", color: "inherit" }}
+  >
                   <div className="contact-label">Email</div>
                   <div className="contact-sub">nxsportsgearofficial@gmail.com</div>
-                </div>
+   </a>             </div>
               </div>
 
               <div className="contact-option">
                 <div className="contact-icon">📸</div>
-                <div>
+                <div> <a href="">
                   <div className="contact-label">Instagram</div>
                   <div className="contact-sub">@9xsportsofficial</div>
-                </div>
+                </a></div>
               </div>
 
             </div>

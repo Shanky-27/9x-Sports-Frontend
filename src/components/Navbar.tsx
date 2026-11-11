@@ -40,8 +40,8 @@ export default function Navbar() {
     <nav className="navbar" id="navbar">
       <div className="nav-inner">
 
-        <a href="#">
-          <img className="nav-logo-img" alt="Logo" src="/logo.png" />
+        <a href="/">
+          <img className="nav-logo-img" alt="Logo" src="https://vhjphwsbneabpsoxyxti.supabase.co/storage/v1/object/public/logos/ll.png" />
         </a>
 
         <ul className="nav-links">
