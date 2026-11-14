@@ -4,13 +4,13 @@ export default function FeaturedBanner() {
   return (
     <section className="section-sm reveal in">
       <div className="feat-banner">
-
+{/* 
         <img
           id="feat-img"
           src="/3.jpeg"
           alt="9X Sports Speed Collection"
           loading="lazy"
-        />
+        /> */}
 
         <div className="feat-banner-overlay"></div>
         <div className="feat-banner-glow"></div>
