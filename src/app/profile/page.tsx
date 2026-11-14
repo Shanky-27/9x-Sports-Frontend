@@ -68,7 +68,7 @@ export default function ProfilePage() {
       <div className="login-card">
 
         <Image
-          src="/logo.png"
+          src="/ll.png"
           alt="Logo"
           width={90}
           height={90}
@@ -145,6 +145,18 @@ export default function ProfilePage() {
 >
   <Package size={18} />
   My Orders
+</Link>
+<Link href="/track-order" className="login-btn"
+  style={{
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    textDecoration: "none",
+    marginTop: "12px",
+    marginBottom: "12px",
+  }}>
+  Track Your Order
 </Link>
         <button
           className="logout-btn"

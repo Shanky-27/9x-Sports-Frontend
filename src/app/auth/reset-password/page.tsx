@@ -91,7 +91,7 @@ export default function ResetPasswordPage() {
       <div className="login-card">
 
         <Image
-          src="/logo.png"
+          src="./ll.png"
           alt="Logo"
           width={120}
           height={120}

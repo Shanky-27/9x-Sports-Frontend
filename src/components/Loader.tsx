@@ -18,7 +18,7 @@ export default function Loader() {
   return (
     <div id="loader">
         <div className="loader-logo-wrap">
-            <img src="https://vhjphwsbneabpsoxyxti.supabase.co/storage/v1/object/public/logos/ll.png" alt="Logo" />
+            <img src="./ll.png" alt="Logo" />
         </div>
         <div className="loader-progress"><div className="loader-fill"></div></div>
     </div>

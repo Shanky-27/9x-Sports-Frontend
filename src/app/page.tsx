@@ -28,7 +28,7 @@ export default function Home() {
       <MarqueeBand />
       {/* <Categories /> */}
       <FeaturedBanner />
-      <ProductSection />
+      {/* <ProductSection /> */}
       <ProductModal/>
       {/* <DualBanners />  */}
       <FlashSale /> 

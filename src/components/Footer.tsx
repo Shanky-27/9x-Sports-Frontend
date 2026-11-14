@@ -16,7 +16,7 @@ export default function Footer() {
 
           <img
             className="footer-logo-img"
-            src="https://vhjphwsbneabpsoxyxti.supabase.co/storage/v1/object/public/logos/ll.png"
+            src="./ll.png"
             alt="9X Sports"
           />
 

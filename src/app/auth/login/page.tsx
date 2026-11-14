@@ -53,7 +53,7 @@ export default function LoginPage() {
   <div className="login-card">
 
     <Image
-      src="/logo.png"
+      src="./ll.png"
       alt="Logo"
       width={130}
       height={130}
