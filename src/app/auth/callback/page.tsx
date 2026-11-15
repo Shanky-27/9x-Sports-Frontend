@@ -35,7 +35,7 @@ export default function CallbackPage() {
       <div className="login-card">
 
         <Image
-          src="./ll.png"
+          src="/ll.png"
           alt="Logo"
           width={120}
           height={120}
