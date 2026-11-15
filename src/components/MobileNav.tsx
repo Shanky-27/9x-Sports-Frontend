@@ -47,7 +47,7 @@ export default function MobileNav() {
       <a href="#offers-section" onClick={toggleMobileNav}>
         Offers
       </a>
-      <a href="#reviews-section" onClick={toggleMobileNav}>
+      <a href="/reviews" onClick={toggleMobileNav}>
         Reviews
       </a>
       <a href="#support-section" onClick={toggleMobileNav}>
