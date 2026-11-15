@@ -48,7 +48,7 @@ export default function Navbar() {
           <li><Link href="/#categories-section">Shop</Link></li>
           <li><Link href="/#products-section">New Arrivals</Link></li>
           <li><Link href="/#offers-section">Offers</Link></li>
-          <li><Link href="/#reviews-section">Reviews</Link></li>
+          <li><Link href="/reviews">Reviews</Link></li>
           <li><Link href="/#support-section">Support</Link></li>
         </ul>
 
