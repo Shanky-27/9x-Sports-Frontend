@@ -20,7 +20,11 @@ export const metadata: Metadata = {
     "Shop sports equipment and accessories online at NXSportsGear. Explore football boots, training essentials and sports gear at competitive prices.",
 
   applicationName: "NXSportsGear",
-
+icons: {
+  icon: "/ll.png",
+  shortcut: "/ll.png",
+  apple: "/ll.png",
+},
   openGraph: {
     title: "NXSportsGear | Sports Equipment & Accessories",
     description:
