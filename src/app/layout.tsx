@@ -21,9 +21,7 @@ export const metadata: Metadata = {
 
   applicationName: "NXSportsGear",
 icons: {
-  icon: "/ll.png",
-  shortcut: "/ll.png",
-  apple: "/ll.png",
+  icon: "/icon.png",
 },
   openGraph: {
     title: "NXSportsGear | Sports Equipment & Accessories",
