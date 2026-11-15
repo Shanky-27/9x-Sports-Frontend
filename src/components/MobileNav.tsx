@@ -38,19 +38,19 @@ export default function MobileNav() {
         &#10005;
       </button>
 
-      <a href="#categories-section" onClick={toggleMobileNav}>
+      <a href="/#categories-section" onClick={toggleMobileNav}>
         Shop
       </a>
-      <a href="#products-section" onClick={toggleMobileNav}>
+      <a href="/#products-section" onClick={toggleMobileNav}>
         New Arrivals
       </a>
-      <a href="#offers-section" onClick={toggleMobileNav}>
+      <a href="/#offers-section" onClick={toggleMobileNav}>
         Offers
       </a>
       <a href="/reviews" onClick={toggleMobileNav}>
         Reviews
       </a>
-      <a href="#support-section" onClick={toggleMobileNav}>
+      <a href="/#support-section" onClick={toggleMobileNav}>
         Support
       </a>
 
