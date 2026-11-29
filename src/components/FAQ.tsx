@@ -187,7 +187,7 @@ NX Sports — Quality in Every Detail.
                 <div className="contact-icon">📸</div>
                 <div> <a href="https://www.instagram.com/nxsportsgear?gwpx=MXNyeGxjZjdjOXVtOA==">
                   <div className="contact-label">Instagram</div>
-                  <div className="contact-sub">@9xsportsofficial</div>
+                  <div className="contact-sub">@nxsportsgear</div>
                 </a></div>
               </div>
 
