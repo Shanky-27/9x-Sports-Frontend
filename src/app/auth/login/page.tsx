@@ -14,18 +14,25 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const checkUser = async () => {
-      const { data } = await supabase.auth.getUser();
+useEffect(() => {
+  const checkUser = async () => {
+    const { data } = await supabase.auth.getUser();
 
-      if (data?.user) {
-        router.replace("/");
-      }
-    };
+    if (data?.user) {
+      const redirectTo = new URLSearchParams(
+        window.location.search
+      ).get("redirect");
 
-    checkUser();
-  }, [router]);
+      router.replace(
+        redirectTo?.startsWith("/") && !redirectTo.startsWith("//")
+          ? redirectTo
+          : "/"
+      );
+    }
+  };
 
+  checkUser();
+}, [router]);
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -43,7 +50,14 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/");
+const redirectTo =
+  new URLSearchParams(window.location.search).get("redirect");
+
+router.push(
+  redirectTo?.startsWith("/") && !redirectTo.startsWith("//")
+    ? redirectTo
+    : "/"
+);
   };
 
   return (

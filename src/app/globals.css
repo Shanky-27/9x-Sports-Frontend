@@ -5732,3 +5732,21 @@ revies page
     font-size: 1.5rem;
   }
 }
+
+.nx-customer-review-form{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.nx-customer-review-form label{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#aaa;margin-top:8px}
+.nx-customer-review-form label span{color:#777;font-weight:500}
+.nx-customer-review-form select,.nx-customer-review-form textarea{width:100%;background:#111;border:1px solid #333;color:#fff;padding:14px;border-radius:8px;font:inherit;outline:none}
+.nx-customer-review-form select:focus,.nx-customer-review-form textarea:focus{border-color:#fff}
+.nx-customer-review-form textarea{resize:vertical;min-height:120px}
+.nx-review-form-stars{display:flex;gap:9px}
+.nx-review-form-stars button{background:none;border:0;color:#555;font-size:32px;cursor:pointer;padding:0;transition:.2s}
+.nx-review-form-stars button.active,.nx-review-form-stars button:hover{color:#ffc107}
+.nx-review-character-count{text-align:right;color:#777;font-size:11px;margin-top:-8px}
+.nx-review-form-submit{background:#fff;color:#000;border:0;border-radius:7px;padding:16px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:.2s}
+.nx-review-form-submit:hover{background:#ddd}
+.nx-review-form-submit:disabled{opacity:.5;cursor:not-allowed}
+.nx-review-form-error,.nx-review-form-success{padding:12px;border-radius:7px;font-size:13px;line-height:1.5}
+.nx-review-form-error{background:#401b1b;color:#ff9999}
+.nx-review-form-success{background:#173b27;color:#9ce5b4}
+.nx-review-form-note{font-size:11px;color:#999;line-height:1.6}

@@ -1,4 +1,6 @@
 
+import { supabase } from "@/src/lib/supabase";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 function getApiUrl() {
@@ -32,6 +34,7 @@ async function parseResponse(res: Response) {
   return result;
 }
 
+// Existing purchase-based email invitation
 export async function getReviewInvitation(token: string) {
   const url = `${getApiUrl()}/reviews/invitation/${encodeURIComponent(token)}`;
 
@@ -43,6 +46,7 @@ export async function getReviewInvitation(token: string) {
   return parseResponse(res);
 }
 
+// Existing purchase-based email review submission
 export async function submitProductReview(
   token: string,
   review: {
@@ -64,6 +68,38 @@ export async function submitProductReview(
   return parseResponse(res);
 }
 
+// New login-based general/product review submission
+export async function submitGeneralReview(review: {
+  product_id?: string | null;
+  rating: number;
+  comment: string;
+}) {
+  const {
+    data: { session },
+    error,
+  } = await supabase.auth.getSession();
+
+  if (error) {
+    throw new Error("Unable to verify your login session.");
+  }
+
+  if (!session?.access_token) {
+    throw new Error("Please login to submit a review.");
+  }
+
+  const res = await fetch(`${getApiUrl()}/reviews`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.access_token}`,
+    },
+    body: JSON.stringify(review),
+  });
+
+  return parseResponse(res);
+}
+
+// Public approved reviews
 export async function getPublicReviews() {
   const res = await fetch(`${getApiUrl()}/reviews`, {
     method: "GET",

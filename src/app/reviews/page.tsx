@@ -2,18 +2,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { getPublicReviews } from "./review.service";
+import { useRouter } from "next/navigation";
+import {
+  getPublicReviews,
+  submitGeneralReview,
+} from "./review.service";
+import { supabase } from "@/src/lib/supabase";
 
 interface Review {
   id: string;
-  product_id: string;
-  product_name?: string;
-  product_image?: string;
+  product_id?: string | null;
+  product_name?: string | null;
+  product_image?: string | null;
   customer_name?: string;
   rating: number;
   comment: string;
   created_at: string;
   is_demo?: boolean;
+}
+
+interface ProductOption {
+  id: number;
+  name: string;
 }
 
 const demoReviews: Review[] = [
@@ -23,7 +33,8 @@ const demoReviews: Review[] = [
     product_name: "NX Hypernova",
     customer_name: "Rohan Sharma",
     rating: 5,
-    comment: "Absolutely love these football boots! The grip is excellent, the fit is comfortable and the overall performance is amazing. Perfect for turf matches.",
+    comment:
+      "Absolutely love these football boots! The grip is excellent, the fit is comfortable and the overall performance is amazing. Perfect for turf matches.",
     created_at: "2026-11-12T10:30:00Z",
     is_demo: true,
   },
@@ -33,7 +44,8 @@ const demoReviews: Review[] = [
     product_name: "NX Performance Series",
     customer_name: "Aman Verma",
     rating: 5,
-    comment: "Great quality and really comfortable. The material feels premium and the product looks even better in person. Definitely worth buying!",
+    comment:
+      "Great quality and really comfortable. The material feels premium and the product looks even better in person. Definitely worth buying!",
     created_at: "2026-11-10T12:00:00Z",
     is_demo: true,
   },
@@ -43,7 +55,8 @@ const demoReviews: Review[] = [
     product_name: "NX Hypernova",
     customer_name: "Aditya Patel",
     rating: 4,
-    comment: "Very good boots with excellent grip and a stylish design. Took a little time to get used to the fit, but overall a great purchase.",
+    comment:
+      "Very good boots with excellent grip and a stylish design. Took a little time to get used to the fit, but overall a great purchase.",
     created_at: "2026-11-08T09:15:00Z",
     is_demo: true,
   },
@@ -53,7 +66,8 @@ const demoReviews: Review[] = [
     product_name: "NX Training Collection",
     customer_name: "Karan Mehta",
     rating: 5,
-    comment: "Really impressed with the quality. Comfortable during training sessions and the finish is excellent. Looking forward to trying more NX products.",
+    comment:
+      "Really impressed with the quality. Comfortable during training sessions and the finish is excellent. Looking forward to trying more NX products.",
     created_at: "2026-11-06T14:20:00Z",
     is_demo: true,
   },
@@ -63,7 +77,8 @@ const demoReviews: Review[] = [
     product_name: "NX Hypernova",
     customer_name: "Rahul Singh",
     rating: 4,
-    comment: "Good product, attractive colour combination and solid performance. The overall experience was smooth.",
+    comment:
+      "Good product, attractive colour combination and solid performance. The overall experience was smooth.",
     created_at: "2026-11-04T11:00:00Z",
     is_demo: true,
   },
@@ -73,7 +88,8 @@ const demoReviews: Review[] = [
     product_name: "NX Performance Series",
     customer_name: "Vishal Desai",
     rating: 3,
-    comment: "Nice design and decent quality. Comfortable for regular use, although I would love to see more colour options.",
+    comment:
+      "Nice design and decent quality. Comfortable for regular use, although I would love to see more colour options.",
     created_at: "2026-11-02T08:30:00Z",
     is_demo: true,
   },
@@ -83,7 +99,8 @@ const demoReviews: Review[] = [
     product_name: "NX Hypernova",
     customer_name: "Siddharth Rao",
     rating: 5,
-    comment: "The boots feel lightweight and responsive. I used them for a full match and they performed brilliantly. Great value!",
+    comment:
+      "The boots feel lightweight and responsive. I used them for a full match and they performed brilliantly. Great value!",
     created_at: "2026-10-30T11:30:00Z",
     is_demo: true,
   },
@@ -93,7 +110,8 @@ const demoReviews: Review[] = [
     product_name: "NX Training Collection",
     customer_name: "Harsh Malhotra",
     rating: 4,
-    comment: "Good overall quality and a comfortable fit. The design is clean and the delivery experience was smooth.",
+    comment:
+      "Good overall quality and a comfortable fit. The design is clean and the delivery experience was smooth.",
     created_at: "2026-10-28T13:00:00Z",
     is_demo: true,
   },
@@ -103,7 +121,8 @@ const demoReviews: Review[] = [
     product_name: "NX Performance Series",
     customer_name: "Dev Shah",
     rating: 5,
-    comment: "Really happy with this purchase. The finish is premium and the comfort is better than I expected.",
+    comment:
+      "Really happy with this purchase. The finish is premium and the comfort is better than I expected.",
     created_at: "2026-10-25T09:45:00Z",
     is_demo: true,
   },
@@ -113,7 +132,8 @@ const demoReviews: Review[] = [
     product_name: "NX Hypernova",
     customer_name: "Yash Kapoor",
     rating: 4,
-    comment: "Excellent look and great grip. A little tight initially, but the fit became comfortable after a few sessions.",
+    comment:
+      "Excellent look and great grip. A little tight initially, but the fit became comfortable after a few sessions.",
     created_at: "2026-10-22T15:20:00Z",
     is_demo: true,
   },
@@ -123,7 +143,8 @@ const demoReviews: Review[] = [
     product_name: "NX Training Collection",
     customer_name: "Nikhil Joshi",
     rating: 3,
-    comment: "Decent product for regular training. I like the design and would love to see more colour options.",
+    comment:
+      "Decent product for regular training. I like the design and would love to see more colour options.",
     created_at: "2026-10-19T10:00:00Z",
     is_demo: true,
   },
@@ -133,7 +154,8 @@ const demoReviews: Review[] = [
     product_name: "NX Performance Series",
     customer_name: "Arjun Nair",
     rating: 5,
-    comment: "Fantastic experience from ordering to using the product. Great quality and definitely something I would recommend.",
+    comment:
+      "Fantastic experience from ordering to using the product. Great quality and definitely something I would recommend.",
     created_at: "2026-10-16T12:30:00Z",
     is_demo: true,
   },
@@ -171,12 +193,24 @@ function formatDate(date: string) {
 }
 
 export default function ReviewsPage() {
+  const router = useRouter();
+
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [sort, setSort] = useState("recent");
   const [currentPage, setCurrentPage] = useState(1);
 
+  // Review form
+  const [products, setProducts] = useState<ProductOption[]>([]);
+  const [selectedProduct, setSelectedProduct] = useState("");
+  const [selectedRating, setSelectedRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const [reviewSuccess, setReviewSuccess] = useState("");
+
+  // Load public reviews
   useEffect(() => {
     let active = true;
 
@@ -208,6 +242,98 @@ export default function ReviewsPage() {
       active = false;
     };
   }, []);
+
+  // Load active products for optional product selection
+  useEffect(() => {
+    let active = true;
+
+    const loadProducts = async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("id, name")
+        .eq("status", "active")
+        .order("name", { ascending: true });
+
+      if (error) {
+        console.error("Unable to load review products:", error);
+        return;
+      }
+
+      if (active) {
+        setProducts(data || []);
+      }
+    };
+
+    loadProducts();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Submit review
+  const handleReviewSubmit = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    setReviewError("");
+    setReviewSuccess("");
+
+    if (!selectedRating) {
+      setReviewError("Please select a star rating.");
+      return;
+    }
+
+    if (reviewComment.trim().length < 5) {
+      setReviewError("Please write at least 5 characters.");
+      return;
+    }
+
+    if (reviewComment.trim().length > 1000) {
+      setReviewError("Your review cannot exceed 1000 characters.");
+      return;
+    }
+
+    setReviewSubmitting(true);
+
+    try {
+      const {
+        data: { session },
+        error: sessionError,
+      } = await supabase.auth.getSession();
+
+      if (sessionError) {
+        throw new Error("Unable to verify your login session.");
+      }
+
+      if (!session?.user) {
+        router.push("/auth/login");
+        return;
+      }
+
+      const result = await submitGeneralReview({
+        product_id: selectedProduct || null,
+        rating: selectedRating,
+        comment: reviewComment.trim(),
+      });
+
+      setReviewSuccess(
+        result.message ||
+          "Thank you! Your review has been submitted for approval."
+      );
+
+      setSelectedProduct("");
+      setSelectedRating(0);
+      setReviewComment("");
+    } catch (err: any) {
+      setReviewError(
+        err.message || "Unable to submit your review. Please try again."
+      );
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
 
   const average = reviews.length
     ? reviews.reduce(
@@ -448,7 +574,7 @@ export default function ReviewsPage() {
                                   </span>
                                 ) : (
                                   <span className="nx-verified-label">
-                                    ✓ Verified
+                                    CUSTOMER REVIEW
                                   </span>
                                 )}
                               </div>
@@ -533,7 +659,7 @@ export default function ReviewsPage() {
             </div>
           </section>
 
-          {/* WRITE REVIEW INFORMATION */}
+          {/* WRITE REVIEW FORM */}
           <aside className="nx-write-review-panel">
             <div className="nx-write-icon">✎</div>
 
@@ -550,28 +676,114 @@ export default function ReviewsPage() {
               players make the right choice.
             </p>
 
-            <div className="nx-write-steps">
-              <div>
-                <span>01</span>
-                <p>Receive your order</p>
+            <form
+              className="nx-customer-review-form"
+              onSubmit={handleReviewSubmit}
+            >
+              <label htmlFor="review-product">
+                SELECT PRODUCT <span>(OPTIONAL)</span>
+              </label>
+
+              <select
+                id="review-product"
+                value={selectedProduct}
+                onChange={(event) =>
+                  setSelectedProduct(event.target.value)
+                }
+              >
+                <option value="">General NX Sports Review</option>
+
+                {products.map((product) => (
+                  <option
+                    key={product.id}
+                    value={String(product.id)}
+                  >
+                    {product.name}
+                  </option>
+                ))}
+              </select>
+
+              <label>YOUR RATING</label>
+
+              <div
+                className="nx-review-form-stars"
+                role="group"
+                aria-label="Select your rating"
+              >
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    className={
+                      star <= selectedRating ? "active" : ""
+                    }
+                    onClick={() => setSelectedRating(star)}
+                    aria-label={`Rate ${star} out of 5`}
+                    aria-pressed={selectedRating === star}
+                  >
+                    ★
+                  </button>
+                ))}
               </div>
 
-              <div>
-                <span>02</span>
-                <p>Open your review invitation email</p>
+              <label htmlFor="review-comment">
+                YOUR EXPERIENCE
+              </label>
+
+              <textarea
+                id="review-comment"
+                value={reviewComment}
+                onChange={(event) =>
+                  setReviewComment(event.target.value)
+                }
+                placeholder="Tell us about your experience with NX Sports..."
+                maxLength={1000}
+                rows={5}
+              />
+
+              <div className="nx-review-character-count">
+                {reviewComment.length}/1000
               </div>
 
-              <div>
-                <span>03</span>
-                <p>Rate your product and share feedback</p>
-              </div>
-            </div>
+              {reviewError && (
+                <p
+                  className="nx-review-form-error"
+                  role="alert"
+                >
+                  {reviewError}
+                </p>
+              )}
+
+              {reviewSuccess && (
+                <p
+                  className="nx-review-form-success"
+                  role="status"
+                >
+                  ✓ {reviewSuccess}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="nx-review-form-submit"
+                disabled={reviewSubmitting}
+              >
+                {reviewSubmitting
+                  ? "SUBMITTING..."
+                  : "SUBMIT YOUR REVIEW →"}
+              </button>
+
+              <p className="nx-review-form-note">
+                Login required. Your review will appear publicly
+                after admin approval.
+              </p>
+            </form>
 
             <div className="nx-invitation-note">
               <span>✦</span>
               <p>
-                Purchased from NX Sports? Your secure review
-                link is sent after your order is delivered.
+                Purchased from NX Sports? Your secure review link
+                is also sent after your order is delivered.
               </p>
             </div>
 

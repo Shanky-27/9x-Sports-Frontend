@@ -33,11 +33,11 @@ export default function Footer() {
             <a href="#" className="social-link" title="YouTube">YT</a>
             <a href="#" className="social-link" title="Twitter / X">X</a> */}
           
-<a href="#" className="social-link" title="Instagram">
+<a href="https://www.instagram.com/nxsportsgear?gwpx=MXNyeGxjZjdjOXVtOA==" className="social-link" title="Instagram">
   <FaInstagram />
 </a>
 
-<a href="#" className="social-link" title="Facebook">
+<a href="https://www.facebook.com/share/1G7zABgs9j/?mibextid=wwXIfr" className="social-link" title="Facebook">
   <FaFacebookF />
 </a>
 
