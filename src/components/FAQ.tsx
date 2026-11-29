@@ -1,5 +1,5 @@
 "use client";
-
+import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
 const toggleFaq = (el: HTMLButtonElement) => {
   const item = el.parentElement;
   if (!item) return;
@@ -60,11 +60,37 @@ export default function FAQ() {
       How long does delivery take?
       <span className="faq-toggle">+</span>
     </button>
-    <div className="faq-answer">
-      Orders are typically delivered within 3–7 business days across India, depending on your location and courier service availability.  
-      Once your order has been dispatched, you will receive a tracking number to monitor your shipment in real time.
-      Thank you for choosing NX. We look forward to delivering your order as quickly as possible.
-    </div>
+<div className="faq-answer">
+    <h4 className="faq-subheading">Domestic Delivery (India)</h4>
+    <p>
+      We deliver across India! Domestic orders are typically delivered
+      within <strong>3–7 business days</strong>, depending on your delivery
+      location, courier availability, and serviceability.
+    </p>
+
+    <p>
+      Once your order is dispatched, you will receive a tracking number
+      to follow your shipment and stay updated on its delivery journey.
+    </p>
+
+    <h4 className="faq-subheading">International Delivery (Worldwide)</h4>
+    <p>
+      We also offer international shipping to selected destinations.
+      International orders generally take <strong>10–20 working days</strong>
+      to arrive, depending on the destination, customs clearance,
+      and courier service availability.
+    </p>
+
+    <p>
+      Tracking details will be shared once your order has been dispatched,
+      allowing you to follow your shipment until it reaches you.
+    </p>
+
+    <p className="faq-policy-footer">
+      Wherever you are, NX Sports is committed to delivering quality
+      with care. Thank you for choosing NX Sports!
+    </p>
+  </div>
   </div>
 
   <div className="faq-item">
@@ -184,7 +210,22 @@ NX Sports — Quality in Every Detail.
               </div>
 
               <div className="contact-option">
-                <div className="contact-icon">📸</div>
+           <div className="contact-icon">
+  <svg viewBox="0 0 24 24" width="24" height="24">
+    <defs>
+      <linearGradient id="insta-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#FFDC80" />
+        <stop offset="50%" stopColor="#E1306C" />
+        <stop offset="100%" stopColor="#833AB4" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="18" height="18" rx="5"
+      fill="none" stroke="url(#insta-gradient)" strokeWidth="2" />
+    <circle cx="12" cy="12" r="4"
+      fill="none" stroke="url(#insta-gradient)" strokeWidth="2" />
+    <circle cx="17.5" cy="6.5" r="1" fill="#E1306C" />
+  </svg>
+</div>
                 <div> <a href="https://www.instagram.com/nxsportsgear?gwpx=MXNyeGxjZjdjOXVtOA==">
                   <div className="contact-label">Instagram</div>
                   <div className="contact-sub">@nxsportsgear</div>
