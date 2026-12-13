@@ -16,7 +16,7 @@ export default function Footer() {
 
           <img
             className="footer-logo-img"
-            src="./ll.png"
+            src="/ll.png"
             alt="9X Sports"
           />
 
@@ -37,7 +37,7 @@ export default function Footer() {
   <FaInstagram />
 </a>
 
-<a href="https://www.facebook.com/share/1G7zABgs9j/?mibextid=wwXIfr" className="social-link" title="Facebook">
+<a href="https://www.facebook.com/share/1JAcL2QtUP/?mibextid=wwXIfr" className="social-link" title="Facebook">
   <FaFacebookF />
 </a>
 
@@ -97,7 +97,7 @@ export default function Footer() {
 
       {/* BOTTOM */}
       <div className="footer-bottom">
-        <p>© 2026 NX SPORTS PRIVATE LIMITED. All rights reserved.</p>
+        <p>© 2026 NX SPORTS GEAR PRIVATE LIMITED. All rights reserved.</p>
         <p>Designed for champions who demand the best.</p>
       </div>
 <FooterModal

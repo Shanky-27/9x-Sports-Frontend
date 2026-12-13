@@ -458,6 +458,8 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .pay-chip{display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-sm);font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--c-text2);transition:border-color var(--transition),color var(--transition),background var(--transition);}
 .pay-chip:hover{border-color:rgba(34,103,217,0.28);color:var(--c-chrome);background:rgba(34,103,217,0.04);}
 .pay-chip-icon{font-size:1rem;}
+.payment-logos-only .pay-chip {min-width: 85px;min-height: 65px;display: flex;align-items: center;justify-content: center;padding: 12px 18px;}
+.payment-logos-only .pay-chip svg {display: block;flex-shrink: 0;}
 
 /* FAQ */
 .faq-section{background:var(--c-bg);}
